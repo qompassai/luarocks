@@ -123,3 +123,5 @@ were not shipped; each rock's README says which and why.
 This project is licensed under the [Apache License, Version 2.0](./LICENSE).
 
 Copyright 2026 Qompass AI.
+
+Vendored third-party components in this repository remain under their own licences, as noted in their respective directories.
