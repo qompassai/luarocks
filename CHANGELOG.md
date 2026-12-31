@@ -1,5 +1,16 @@
 # Changelog — qompassai/luarocks
 
+## 2026-12-31 — diver-project 0.1.1-1 (wizard cell-art cure)
+
+- The 47 phorge `.art.txt` wizard cell-art files now ship beside
+  their 47 PNGs (`lua/project/phorge/assets/`). 0.1.0-1 staged
+  only the PNGs, so the shipped wizard art check failed
+  (`no art file for mark De`, project suite 226/1 at the Step 3
+  blank-config gate). Module map unchanged (15 modules);
+  assets are not modules. The staging rule in the Step 2
+  machinery now stages both extensions and asserts the pairs
+  match 1:1. 0.1.0-1 stays published and immutable.
+
 ## 2026-12-31 — Regeneration: ten rocks at 0.2.0-1, two new rocks (Step 2)
 
 - All module maps regenerated from the consolidated config (Diver

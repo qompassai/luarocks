@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd project
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-project-0.1.0-1.rockspec
+    make diver-project-0.1.1-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -50,4 +50,4 @@ All ten dedicated specs ship: `tests/busted/unit/project_phorge_*_spec.lua` (cat
 
 ## Bundled assets
 
-`lua/project/phorge/assets/*.png` (47 files) ship in the source tree: the wizard resolves representational art relative to the module at runtime (same bundled-asset precedent as diver-security's Ghidra export script). The specs' fixture `tests/fixtures/phorge/official_registry_search.json` ships too.
+`lua/project/phorge/assets/*.png` (47 files) and the paired `lua/project/phorge/assets/*.art.txt` (47 files) ship in the source tree: the wizard resolves representational art relative to the module at runtime (the `.art.txt` cell art is what `wizard.load_art` reads; the PNG is the full-size card; same bundled-asset precedent as diver-security's Ghidra export script). The specs' fixture `tests/fixtures/phorge/official_registry_search.json` ships too.

@@ -33,7 +33,7 @@ Install in the order listed — each rock only depends on rocks above it.
 | 8 | `comms` (`diver-comms` 0.2.0-1) | Mail tooling: `comms.*` aerc/neomutt clients, mail + MIME helpers | 7 | 3164 | diver-utils, diver-security |
 | 9 | `ai` (`diver-ai` 0.2.0-1) | AI suite: `ai.*` harness, MCP, ACP, A2A, herd, rose integration, media, recon | 160 | 46105 | diver-utils, diver-security, diver-dap |
 | 10 | `dev` (`diver-dev` 0.2.0-1) | Developer tooling: `dev.*` BSP servers, SCIP indexers (incl. per-language leaves mapped in place), browser (BiDi/CDP), apps, docs, git/jj/cargo runners | 99 | 23657 | diver-utils, diver-ai |
-| 11 | `project` (`diver-project` 0.1.0-1) | Project tooling: `project.phorge.*` catalogue, manifest, panel, wizard and handoff | 15 | 7312 | diver-research, diver-security |
+| 11 | `project` (`diver-project` 0.1.1-1) | Project tooling: `project.phorge.*` catalogue, manifest, panel, wizard and handoff | 15 | 7312 | diver-research, diver-security |
 | 12 | `launcher` (`diver-launcher` 0.1.0-1) | Application launcher: `launcher.*` JSON registry, fuzzy menu, platform-aware argv launch | 3 | 945 | diver-config, diver-utils |
 
 Three modules live in `diver-utils` rather than their namesake rock because

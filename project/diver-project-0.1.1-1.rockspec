@@ -1,6 +1,6 @@
 rockspec_format = '3.0'
 package = 'diver-project'
-version = '0.1.0-1'
+version = '0.1.1-1'
 source = {
     url = 'git+https://github.com/qompassai/luarocks.git',
     dir = 'luarocks/project',
