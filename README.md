@@ -81,7 +81,7 @@ standalone (bare Neovim, `-u NONE`, only the rock tree on the path).
 
 ## What is not here, and why
 
-856 of the config's 1,236 `lua/` modules are rocked (0.2.0-1 set). The rest are not
+1,089 of the config's 1,236 `lua/` modules are rocked (0.2.0-1 set). The rest are not
 library code:
 
 | Excluded | Count | Reason |
