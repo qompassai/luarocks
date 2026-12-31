@@ -8,8 +8,8 @@ Neovim config's library modules. Module names are identical to the config's,
 and the files are byte-identical to the config sources (live config at the
 Diver consolidation landing, 2026-12-31).
 
-- Modules: 101
-- Lines: 23830
+- Modules: 99
+- Lines: 23657
 - Depends on: diver-utils, diver-ai
 
 ## Install
@@ -96,7 +96,6 @@ bootstrap snippet.
 - `dev.cmake`
 - `dev.crates`
 - `dev.docs`
-- `dev.docs.bin.lua_introspect`
 - `dev.docs.header`
 - `dev.git`
 - `dev.jj`
@@ -119,7 +118,6 @@ bootstrap snippet.
 - `dev.scip.ui`
 - `dev.scip.utils`
 - `dev.test`
-- `dev.test_one`
 - `dev.vulkan`
 - `dev.vulkan.compile`
 - `dev.vulkan.init`

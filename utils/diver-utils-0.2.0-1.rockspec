@@ -20,6 +20,7 @@ test_dependencies = {
 build = {
     type = 'builtin',
     modules = {
+        ['config.core.parser'] = 'lua/config/core/parser.lua',
         ['perf'] = 'lua/perf/init.lua',
         ['perf.autocmd_cost'] = 'lua/perf/autocmd_cost.lua',
         ['perf.event_loop_lag'] = 'lua/perf/event_loop_lag.lua',

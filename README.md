@@ -23,16 +23,16 @@ Install in the order listed — each rock only depends on rocks above it.
 
 | # | Rock (package) | Purpose | Modules | Lines | Depends on |
 |---|---|---|---|---|---|
-| 1 | `utils` (`diver-utils` 0.2.0-1) | Foundations: `utils.*` shared helpers, `tools.*`, `perf.*` | 36 | 11206 | — |
+| 1 | `utils` (`diver-utils` 0.2.0-1) | Foundations: `utils.*` shared helpers, `tools.*`, `perf.*` | 37 | 11287 | — |
 | 2 | `config` (`diver-config` 0.2.0-1) | Config library: `config.ui.*` (icons, float, render, themes) and `config.data.*` (database adapters) | 34 | 32952 | diver-utils |
 | 3 | `dap` (`diver-dap` 0.2.0-1) | Debug-adapter suite: `dap.*` session engine, adapters, store, lifecycle, Moonwalk/phlow integrations | 34 | 19578 | — |
 | 4 | `games` (`diver-games` 0.2.0-1) | Game-engine tooling: `games.*` for Aseprite, Blender, Godot, LÖVE, Redot, TIC-80, Unity, Unreal, Voidsprite + shared character kit | 84 | 27025 | — |
-| 5 | `lintfmt` (`diver-lintfmt` 0.2.0-1) | Tool catalogs: `formatters.*` and `linters.*` engines plus a generated adapter index over `config/lang` data, one adapter per file | 323 | 63205 | diver-utils |
+| 5 | `lintfmt` (`diver-lintfmt` 0.2.0-1) | Tool catalogs: `formatters.*` and `linters.*` engines plus a generated adapter index over `config/lang` data, one adapter per file | 557 | 66256 | diver-utils |
 | 6 | `research` (`diver-research` 0.2.0-1) | Research workflow: `research.*` journals, ORCID, OpenAlex, Web of Science, Zenodo, deadlines, watchlist, templates, Zotero | 27 | 18659 | diver-utils, diver-security |
 | 7 | `security` (`diver-security` 0.2.0-1) | Security toolkit: `security.*` RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass, Ghidra bridge, PQC | 32 | 10684 | diver-utils |
 | 8 | `comms` (`diver-comms` 0.2.0-1) | Mail tooling: `comms.*` aerc/neomutt clients, mail + MIME helpers | 7 | 3164 | diver-utils, diver-security |
 | 9 | `ai` (`diver-ai` 0.2.0-1) | AI suite: `ai.*` harness, MCP, ACP, A2A, herd, rose integration, media, recon | 160 | 46105 | diver-utils, diver-security, diver-dap |
-| 10 | `dev` (`diver-dev` 0.2.0-1) | Developer tooling: `dev.*` BSP servers, SCIP indexers (incl. per-language leaves mapped in place), browser (BiDi/CDP), apps, docs, git/jj/cargo runners | 101 | 23830 | diver-utils, diver-ai |
+| 10 | `dev` (`diver-dev` 0.2.0-1) | Developer tooling: `dev.*` BSP servers, SCIP indexers (incl. per-language leaves mapped in place), browser (BiDi/CDP), apps, docs, git/jj/cargo runners | 99 | 23657 | diver-utils, diver-ai |
 | 11 | `project` (`diver-project` 0.1.0-1) | Project tooling: `project.phorge.*` catalogue, manifest, panel, wizard and handoff | 15 | 7312 | diver-research, diver-security |
 | 12 | `launcher` (`diver-launcher` 0.1.0-1) | Application launcher: `launcher.*` JSON registry, fuzzy menu, platform-aware argv launch | 3 | 945 | diver-config, diver-utils |
 

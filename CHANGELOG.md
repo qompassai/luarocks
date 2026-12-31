@@ -3,6 +3,28 @@
 ## 2026-12-31 — Regeneration: ten rocks at 0.2.0-1, two new rocks (Step 2)
 
 - All module maps regenerated from the consolidated config (Diver
+  consolidation landing, Diver main 8681f1ac) — 1,089 modules across
+  twelve rocks (incl. lintfmt's 234 config.lang format/lint registry
+  slices, which its engines require at load). Ten rocks republished as 0.2.0-1 with
+  `rockspec_format = '3.0'` and a busted test block; the 0.1.0-1 line
+  stays published and immutable.
+- New rocks: diver-project 0.1.0-1 (`project.phorge.*`, 15 modules)
+  and diver-launcher 0.1.0-1 (`launcher.*`, 3 modules).
+- Dependency honesty fixes: diver-research and diver-comms declare
+  diver-security (the `security.rce` tie); diver-security drops its
+  stale diver-config dep and now ships `security.rce` itself;
+  diver-utils declares `coxpcall` (for `utils.rpc`) and gains
+  `utils.platform` (the portability helper); the bibtex-tidy loser
+  removed in consolidation drops out of diver-lintfmt.
+- `lua/types/**` ships as an lls-addon (`types/` in this repo, hyprlua
+  form), not a rock.
+- The colliding `scripts/rocks/` spec set inside the config was
+  retired; this repo is the single spec source of record.
+
+
+## 2026-12-31 — Regeneration: ten rocks at 0.2.0-1, two new rocks (Step 2)
+
+- All module maps regenerated from the consolidated config (Diver
   consolidation landing, Diver main 8681f1ac) — 856 modules across
   twelve rocks. Ten rocks republished as 0.2.0-1 with
   `rockspec_format = '3.0'` and a busted test block; the 0.1.0-1 line

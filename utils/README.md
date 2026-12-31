@@ -8,8 +8,8 @@ Neovim config's library modules. Module names are identical to the config's,
 and the files are byte-identical to the config sources (live config at the
 Diver consolidation landing, 2026-12-31).
 
-- Modules: 36
-- Lines: 11206
+- Modules: 37
+- Lines: 11287
 - Depends on: coxpcall (external)
 
 ## Install
@@ -28,6 +28,7 @@ bootstrap snippet.
 
 ## Modules
 
+- `config.core.parser`
 - `perf`
 - `perf.autocmd_cost`
 - `perf.event_loop_lag`
