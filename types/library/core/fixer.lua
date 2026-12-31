@@ -1,0 +1,9 @@
+-- /qompassai/Diver/lua/types/core/fixer.lua
+-- Qompass AI Diver Fixer Types
+---@module 'types.core.fixer'
+---@meta
+---@class vim.fixer.Config
+---@field allow_non_zero?                             boolean
+---@field args?                                       string[]
+---@field cmd?                                        string
+---@field stdin?                                      boolean

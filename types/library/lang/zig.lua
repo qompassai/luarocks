@@ -1,0 +1,21 @@
+-- /qompassai/Diver/lua/types/lang/zig.lua
+-- Qompass AI Diver Zig Lang Types
+---@module 'types.lang.zig'
+---@meta
+---@class                       zig.Cmp.Source
+---@field name                                             string
+---@class                       zig.Cmp.Config
+---@field experimental?                                    table
+---@field mapping?                                         table
+---@field snippet?                                         table
+---@field sources?                                         zig.Cmp.Source[]
+---@class                       zig.Config
+---@field diagnostics?                                     fun(): nil
+---@class                       zig.Config.Module
+---@field autocmds?                                        nil
+---@field zig_cfg                                          fun(opts?: table): zig.Config
+---@field zig_cmp                                          fun(): table
+---@field zig_diagnostics?                                 fun(): function
+---@field zig_lamp                                         fun(): table
+---@field zig_tools?                                       fun(): table
+---@field zig_vim                                          fun(): nil

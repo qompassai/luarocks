@@ -1,8 +1,7 @@
--- #################################################################
+-- /qompassai/Diver/lua/dev/refactor/scip.lua
+-- Qompass AI Diver Dev Refactor Scip
 -- /qompassai/lua/refactor/scip.lua
 -- SCIP-aware refactor pre-flight
--- SPDX-License-Identifier: Apache-2.0
--- #################################################################
 ---Cross-file safety checks for LSP-driven refactors, backed by SCIP.
 ---
 ---Plain words: `vim.lsp.buf.rename` only knows about files the language
@@ -18,7 +17,7 @@
 ---the caller never hardcodes those groupings.
 ---@module 'dev.refactor.scip'
 
-local core = require("dev.refactor.core")
+local core = require('dev.refactor.core')
 
 local M = {}
 
@@ -43,17 +42,14 @@ local function lsp_visible_files(bufnr)
 	for i = 1, math.min(#clients, CLIENT_COUNT_MAX) do
 		local client = clients[i]
 
-		if client:supports_method("textDocument/rename", bufnr) then
-			local buffers = vim.lsp.get_buffers_by_client_id(client.id)
-
-			for _, buf in ipairs(buffers) do
+		if client:supports_method('textDocument/rename', bufnr) then
+			for buf in pairs(client.attached_buffers) do
 				if not seen[buf] then
 					seen[buf] = true
 					count = count + 1
 				end
 			end
 		end
-
 	end
 
 	return count
@@ -85,13 +81,13 @@ function M.preflight(bufnr)
 	---@type RefactorScipPreflight
 	local result = {
 		index_fresh = false,
-		indexer = "",
+		indexer = '',
 		language = vim.bo[bufnr].filetype,
 		lsp_files = lsp_visible_files(bufnr),
 		warning = nil,
 	}
 
-	local ok_lang, scip_lang = pcall(require, "scip.lang")
+	local ok_lang, scip_lang = pcall(require, 'scip.lang')
 
 	if not ok_lang then
 		return result
@@ -106,7 +102,7 @@ function M.preflight(bufnr)
 	result.language = match.language
 	result.indexer = match.indexer
 
-	local ok_query, scip_query = pcall(require, "scip.query")
+	local ok_query, scip_query = pcall(require, 'dev.scip.query')
 
 	if not ok_query then
 		return result
@@ -115,8 +111,8 @@ function M.preflight(bufnr)
 	local status, status_error = scip_query.status({ bufnr = bufnr })
 
 	if status == nil then
-		local reason = status_error or "unknown"
-		core.notify("SCIP pre-flight skipped: " .. reason, vim.log.levels.DEBUG)
+		local reason = status_error or 'unknown'
+		core.notify('SCIP pre-flight skipped: ' .. reason, vim.log.levels.DEBUG)
 		return result
 	end
 
@@ -124,9 +120,9 @@ function M.preflight(bufnr)
 
 	if result.index_fresh and result.lsp_files <= 1 then
 		result.warning = (
-			"A fresh SCIP index covers the whole %s project, but LSP only sees %d open file(s). "
-			.. "A rename may miss uses in unopened files; "
-			.. "consider :ScipIndex %s first, or open the affected files."
+			'A fresh SCIP index covers the whole %s project, but LSP only sees %d open file(s). '
+			.. 'A rename may miss uses in unopened files; '
+			.. 'consider :ScipIndex %s first, or open the affected files.'
 		):format(match.language, result.lsp_files, match.indexer)
 	end
 

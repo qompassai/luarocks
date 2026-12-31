@@ -1,0 +1,14 @@
+#!/usr/bin/env luajit
+-- /qompassai/Diver/lua/types/ui/colors.lua
+-- Qompass AI Diver UI Color Types
+---@module 'types.ui.colors'
+---@version >5.1
+---@class HlOpts
+---@field bg?                                              string
+---@field bold?                                            boolean
+---@field fg?                                              string
+---@field get?                                             fun(opts?: vim.lsp.Config.CompletionGetOpts)
+---@field italic?                                          boolean
+---@field sp?                                              string
+---@field undercurl?                                       boolean
+---@field underline?                                       boolean

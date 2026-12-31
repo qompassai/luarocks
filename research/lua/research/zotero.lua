@@ -1,3 +1,5 @@
+-- /qompassai/Diver/lua/research/zotero.lua
+-- Qompass AI Diver Zotero
 --- Zotero helpers — citations from your reference library, in Neovim.
 ---
 --- Plain-language version: Zotero is the app where researchers keep their library of papers. This module pulls from
@@ -6,7 +8,6 @@
 ---@module 'research.zotero'
 -- #################################################################
 -- /qompassai/lua/research/zotero.lua
--- Qompass AI Zotero
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Qompass AI
 --
@@ -34,24 +35,24 @@
 -- zotcite is an optional external dependency (the zotcite.nvim plugin). When
 -- it is not installed this module degrades to a load-safe stub: requiring it
 -- never fails, but calling any exported function raises a clear error.
-local zotcite_ok, zotcite = pcall(require, "zotcite")
-local zotcite_config_ok, zotcite_config = pcall(require, "zotcite.config")
+local zotcite_ok, zotcite = pcall(require, 'zotcite')
+local zotcite_config_ok, zotcite_config = pcall(require, 'zotcite.config')
 if not (zotcite_config_ok and zotcite_ok) then
 	local stub = {}
 	local function zotero_unavailable()
-		error("research.zotero unavailable: zotcite not installed", 2)
+		error('research.zotero unavailable: zotcite not installed', 2)
 	end
 	for _, name in ipairs({
-		"get_all_citations",
-		"get_annotations",
-		"get_attachment",
-		"get_match",
-		"get_notes",
-		"get_ref_data",
-		"info",
-		"init",
-		"set_collections",
-		"update_bib",
+		'get_all_citations',
+		'get_annotations',
+		'get_attachment',
+		'get_match',
+		'get_notes',
+		'get_ref_data',
+		'info',
+		'init',
+		'set_collections',
+		'update_bib',
 	}) do
 		stub[name] = zotero_unavailable
 	end
@@ -73,130 +74,130 @@ local ztime
 
 -- Conversion from zotero.sqlite to bib types
 local _zbt = {
-	artwork = "Misc",
-	audioRecording = "Misc",
-	blogPost = "Misc",
-	book = "Book",
-	bookSection = "InCollection",
-	case = "Misc",
-	computerProgram = "Book",
-	conferencePaper = "InProceedings",
-	dictionaryEntry = "InCollection",
-	document = "TechReport",
-	email = "Misc",
-	encyclopediaArticle = "InCollection",
-	film = "Misc",
-	forumPost = "Misc",
-	hearing = "Misc",
-	instantMessage = "Misc",
-	interview = "Misc",
-	journalArticle = "Article",
-	letter = "Misc",
-	magazineArticle = "Article",
-	newspaperArticle = "Article",
-	note = "Misc",
-	podcast = "Misc",
-	presentation = "Misc",
-	radioBroadcast = "Misc",
-	report = "TechReport",
-	statute = "Misc",
-	thesis = "Thesis",
-	tvBroadcast = "Misc",
-	videoRecording = "Misc",
+	artwork = 'Misc',
+	audioRecording = 'Misc',
+	blogPost = 'Misc',
+	book = 'Book',
+	bookSection = 'InCollection',
+	case = 'Misc',
+	computerProgram = 'Book',
+	conferencePaper = 'InProceedings',
+	dictionaryEntry = 'InCollection',
+	document = 'TechReport',
+	email = 'Misc',
+	encyclopediaArticle = 'InCollection',
+	film = 'Misc',
+	forumPost = 'Misc',
+	hearing = 'Misc',
+	instantMessage = 'Misc',
+	interview = 'Misc',
+	journalArticle = 'Article',
+	letter = 'Misc',
+	magazineArticle = 'Article',
+	newspaperArticle = 'Article',
+	note = 'Misc',
+	podcast = 'Misc',
+	presentation = 'Misc',
+	radioBroadcast = 'Misc',
+	report = 'TechReport',
+	statute = 'Misc',
+	thesis = 'Thesis',
+	tvBroadcast = 'Misc',
+	videoRecording = 'Misc',
 }
 
 -- Conversion from zotero.sqlite to bib fields
 -- It's incomplete and accuracy isn't guaranteed!
 local _zbf = {
-	abstractNote = "abstract",
-	accessDate = "urldate",
-	applicationNumber = "call-number",
-	archiveLocation = "archive_location",
-	artworkMedium = "medium",
-	artworkSize = "dimensions",
-	attachment = "file",
-	audioFileType = "medium",
-	blogTitle = "booktitle",
-	bookTitle = "booktitle",
-	callNumber = "call-number",
-	code = "booktitle",
-	codeNumber = "volume",
-	codePages = "pages",
-	codeVolume = "volume",
-	conferenceName = "event",
-	court = "authority",
-	date = "issued",
-	dictionaryTitle = "booktitle",
-	issueDate = "issued",
-	distributor = "publisher",
-	encyclopediaTitle = "booktitle",
-	extra = "note",
-	filingDate = "submitted",
-	forumTitle = "booktitle",
-	genre = "type",
-	history = "references",
-	institution = "institution",
-	interviewMedium = "medium",
-	issue = "number",
-	issuingAuthority = "authority",
-	legalStatus = "status",
-	legislativeBody = "authority",
-	libraryCatalog = "source",
-	meetingName = "event",
-	numPages = "pages",
-	numberOfVolumes = "volume",
-	place = "address",
-	priorityNumbers = "issue",
-	proceedingsTitle = "booktitle",
-	programTitle = "booktitle",
-	programmingLanguage = "type",
-	publicationTitle = "booktitle",
-	reporter = "booktitle",
-	reportNumber = "number",
-	reportType = "type",
-	runningTime = "dimensions",
-	seriesNumber = "number",
-	session = "chapter-number",
-	shortTitle = "shorttitle",
-	system = "medium",
-	thesisType = "type",
-	university = "publisher",
-	url = "URL",
-	versionNumber = "version",
-	websiteTitle = "booktitle",
-	websiteType = "type",
+	abstractNote = 'abstract',
+	accessDate = 'urldate',
+	applicationNumber = 'call-number',
+	archiveLocation = 'archive_location',
+	artworkMedium = 'medium',
+	artworkSize = 'dimensions',
+	attachment = 'file',
+	audioFileType = 'medium',
+	blogTitle = 'booktitle',
+	bookTitle = 'booktitle',
+	callNumber = 'call-number',
+	code = 'booktitle',
+	codeNumber = 'volume',
+	codePages = 'pages',
+	codeVolume = 'volume',
+	conferenceName = 'event',
+	court = 'authority',
+	date = 'issued',
+	dictionaryTitle = 'booktitle',
+	issueDate = 'issued',
+	distributor = 'publisher',
+	encyclopediaTitle = 'booktitle',
+	extra = 'note',
+	filingDate = 'submitted',
+	forumTitle = 'booktitle',
+	genre = 'type',
+	history = 'references',
+	institution = 'institution',
+	interviewMedium = 'medium',
+	issue = 'number',
+	issuingAuthority = 'authority',
+	legalStatus = 'status',
+	legislativeBody = 'authority',
+	libraryCatalog = 'source',
+	meetingName = 'event',
+	numPages = 'pages',
+	numberOfVolumes = 'volume',
+	place = 'address',
+	priorityNumbers = 'issue',
+	proceedingsTitle = 'booktitle',
+	programTitle = 'booktitle',
+	programmingLanguage = 'type',
+	publicationTitle = 'booktitle',
+	reporter = 'booktitle',
+	reportNumber = 'number',
+	reportType = 'type',
+	runningTime = 'dimensions',
+	seriesNumber = 'number',
+	session = 'chapter-number',
+	shortTitle = 'shorttitle',
+	system = 'medium',
+	thesisType = 'type',
+	university = 'publisher',
+	url = 'URL',
+	versionNumber = 'version',
+	websiteTitle = 'booktitle',
+	websiteType = 'type',
 }
 
 local _creators = {
-	"editor",
-	"seriesEditor",
-	"translator",
-	"reviewedAuthor",
-	"artist",
-	"performer",
-	"composer",
-	"director",
-	"podcaster",
-	"cartographer",
-	"programmer",
-	"presenter",
-	"interviewee",
-	"interviewer",
-	"recipient",
-	"sponsor",
-	"inventor",
+	'editor',
+	'seriesEditor',
+	'translator',
+	'reviewedAuthor',
+	'artist',
+	'performer',
+	'composer',
+	'director',
+	'podcaster',
+	'cartographer',
+	'programmer',
+	'presenter',
+	'interviewee',
+	'interviewer',
+	'recipient',
+	'sponsor',
+	'inventor',
 }
 
 local zwarn = zotcite.zwarn
 
 local function expand_tilde(path)
-	if path:match("^~(/.*)") then
-		local home = os.getenv("HOME")
+	if path:match('^~(/.*)') then
+		local home = os.getenv('HOME')
 		if not home then
-			home = os.getenv("USERPROFILE")
+			home = os.getenv('USERPROFILE')
 		end
 		if home then
-			return path:gsub("~", home, 1)
+			return path:gsub('~', home, 1)
 		end
 	end
 	return path
@@ -207,8 +208,8 @@ end
 ---@return boolean
 local function is_directory(dir)
 	-- Can't use vim.uv.fs_access(dir, "rw") because it returns `true` for files
-	local fname = dir .. "/Test_If_Dir_Is_Writable_By_Zotcite"
-	local f = io.open(fname, "w")
+	local fname = dir .. '/Test_If_Dir_Is_Writable_By_Zotcite'
+	local f = io.open(fname, 'w')
 	if f then
 		f:close()
 		os.remove(fname)
@@ -220,7 +221,7 @@ end
 -- Split a string 's' by a delimiter 'sep'
 local function str_split(s, sep)
 	local results = {}
-	for part in string.gmatch(s, "([^" .. sep .. "]+)") do
+	for part in string.gmatch(s, '([^' .. sep .. ']+)') do
 		table.insert(results, part)
 	end
 	return results
@@ -232,12 +233,12 @@ local M = {}
 --- and `attachment_dir`.
 ---@return string?, string?
 local function get_zotero_prefs()
-	local p1 = vim.env.APPDATA and vim.env.APPDATA .. "/Zotero/Zotero/profiles.ini"
-		or expand_tilde("~/.zotero/zotero/profiles.ini")
-	local zps = { p1, expand_tilde("~/Library/Application Support/Zotero/profiles.ini") }
+	local p1 = vim.env.APPDATA and vim.env.APPDATA .. '/Zotero/Zotero/profiles.ini'
+		or expand_tilde('~/.zotero/zotero/profiles.ini')
+	local zps = { p1, expand_tilde('~/Library/Application Support/Zotero/profiles.ini') }
 	local zp = nil
 	for _, p in pairs(zps) do
-		if vim.uv.fs_access(p, "r") then
+		if vim.uv.fs_access(p, 'r') then
 			zp = p
 			break
 		end
@@ -249,25 +250,25 @@ local function get_zotero_prefs()
 
 	local adir
 	local zsql
-	local zotero_basedir = zp:match("^(.*)/.-")
+	local zotero_basedir = zp:match('^(.*)/.-')
 	local lines = vim.fn.readfile(zp)
 	for _, line in pairs(lines) do
-		if line:find("Path=") == 1 then
-			local zprofile = line:gsub("Path=", "")
-			local zprefs = zotero_basedir .. "/" .. zprofile .. "/" .. "prefs.js"
-			if vim.uv.fs_access(zprefs, "r") then
+		if line:find('Path=') == 1 then
+			local zprofile = line:gsub('Path=', '')
+			local zprefs = zotero_basedir .. '/' .. zprofile .. '/' .. 'prefs.js'
+			if vim.uv.fs_access(zprefs, 'r') then
 				local prefs = vim.fn.readfile(zprefs)
 				for _, pref in pairs(prefs) do
 					if
-						pref:find("extensions.zotero.baseAttachmentPath")
-						and pref:find("extensions.zotero.baseAttachmentPath") > 0
+						pref:find('extensions.zotero.baseAttachmentPath')
+						and pref:find('extensions.zotero.baseAttachmentPath') > 0
 					then
 						adir = pref:match('.*", "(.*)".*\n')
 					end
-					if pref:find("extensions.zotero.dataDir") and pref:find("extensions.zotero.dataDir") > 0 then
+					if pref:find('extensions.zotero.dataDir') and pref:find('extensions.zotero.dataDir') > 0 then
 						local data_dir = pref:match('.*", "(.*)".*')
-						if vim.uv.fs_access(data_dir .. "/zotero.sqlite", "r") then
-							zsql = data_dir .. "/zotero.sqlite"
+						if vim.uv.fs_access(data_dir .. '/zotero.sqlite', 'r') then
+							zsql = data_dir .. '/zotero.sqlite'
 						end
 					end
 				end
@@ -297,10 +298,10 @@ end
 ---@param path string File path
 ---@return integer
 local function getmtime(path)
-	-- TODO: Check how frequently this function is called by different completion plugins
+	-- TODO(matt): Check how frequently this function is called by different completion plugins
 	-- local time_now = vim.uv.gettimeofday()
 	-- vim.notify("time now: " .. tostring(time_now))
-	local fd = vim.uv.fs_open(path, "r", tonumber("0444", 8))
+	local fd = vim.uv.fs_open(path, 'r', tonumber('0444', 8))
 	if fd then
 		local fstat = vim.uv.fs_fstat(fd)
 		vim.uv.fs_close(fd)
@@ -319,11 +320,11 @@ local function get_zotero_mtime(path)
 		return 0
 	end
 	local t = getmtime(path)
-	local twal = getmtime(path .. "-wal")
+	local twal = getmtime(path .. '-wal')
 	if twal > t then
 		t = twal
 	end
-	local tshm = getmtime(path .. "-shm")
+	local tshm = getmtime(path .. '-shm')
 	if tshm > t then
 		t = tshm
 	end
@@ -336,21 +337,21 @@ local function copy_zotero_data()
 		return
 	end
 	ztime = get_zotero_mtime(zf)
-	zcopy = config.tmpdir .. "/copy_of_zotero.sqlite"
+	zcopy = config.tmpdir .. '/copy_of_zotero.sqlite'
 	local zcopy_time = get_zotero_mtime(zcopy)
 
 	-- Make a copy of zotero.sqlite and WAL/SHM to avoid locks and capture uncheckpointed transactions
 	if ztime > zcopy_time then
 		vim.uv.fs_copyfile(zf, zcopy)
-		if vim.uv.fs_stat(zf .. "-wal") then
-			vim.uv.fs_copyfile(zf .. "-wal", zcopy .. "-wal")
+		if vim.uv.fs_stat(zf .. '-wal') then
+			vim.uv.fs_copyfile(zf .. '-wal', zcopy .. '-wal')
 		else
-			vim.uv.fs_unlink(zcopy .. "-wal")
+			vim.uv.fs_unlink(zcopy .. '-wal')
 		end
-		if vim.uv.fs_stat(zf .. "-shm") then
-			vim.uv.fs_copyfile(zf .. "-shm", zcopy .. "-shm")
+		if vim.uv.fs_stat(zf .. '-shm') then
+			vim.uv.fs_copyfile(zf .. '-shm', zcopy .. '-shm')
 		else
-			vim.uv.fs_unlink(zcopy .. "-shm")
+			vim.uv.fs_unlink(zcopy .. '-shm')
 		end
 	end
 end
@@ -361,21 +362,23 @@ end
 ---@return table | nil
 local function get_sql_data(query, sqlfile)
 	local sf = sqlfile and sqlfile or zcopy
-	local obj = vim.system({ "sqlite3", "-json", sf, query }, { text = true }):wait(3000)
+	local obj_obj = vim.system({ 'sqlite3', '-json', sf, query }, { text = true })
+	---@cast obj_obj vim.SystemObj
+	local obj = obj_obj:wait(3000)
 	if obj.code ~= 0 then
 		if sf and obj.code == 11 then
 			vim.uv.fs_utime(sf, 0, 0)
 			copy_zotero_data()
 		end
 		if obj.stderr then
-			zwarn(string.format("[%d] %s", obj.code, obj.stderr))
+			zwarn(string.format('[%d] %s', obj.code, obj.stderr))
 		end
 		return nil
 	end
 	if not obj.stdout then
 		return nil
 	end
-	if obj.stdout == "" then
+	if obj.stdout == '' then
 		return nil
 	end
 	return vim.json.decode(obj.stdout)
@@ -383,9 +386,9 @@ end
 
 local function get_collections()
 	collections = {}
-	local query = "SELECT collections.collectionName, collectionItems.itemID "
-		.. "FROM collections, collectionItems "
-		.. "WHERE collections.collectionID = collectionItems.collectionID"
+	local query = 'SELECT collections.collectionName, collectionItems.itemID '
+		.. 'FROM collections, collectionItems '
+		.. 'WHERE collections.collectionID = collectionItems.collectionID'
 
 	local sql_data = get_sql_data(query)
 	if not sql_data then
@@ -400,9 +403,9 @@ local function get_collections()
 end
 
 local function get_items_key_type()
-	local query = "SELECT items.itemID, items.dateAdded, items.dateModified, items.key, itemTypes.typeName"
-		.. " FROM items, itemTypes"
-		.. " WHERE items.itemTypeID = itemTypes.itemTypeID"
+	local query = 'SELECT items.itemID, items.dateAdded, items.dateModified, items.key, itemTypes.typeName'
+		.. ' FROM items, itemTypes'
+		.. ' WHERE items.itemTypeID = itemTypes.itemTypeID'
 
 	local sql_data = get_sql_data(query)
 	if not sql_data then
@@ -410,24 +413,24 @@ local function get_items_key_type()
 	end
 	entry = {}
 	for _, v in pairs(sql_data) do
-		if v.typeName ~= "attachment" and v.typeName ~= "annotation" and v.typeName ~= "note" then
+		if v.typeName ~= 'attachment' and v.typeName ~= 'annotation' and v.typeName ~= 'note' then
 			entry[v.itemID] = {
 				zotkey = v.key,
 				etype = v.typeName,
 				added = v.dateAdded,
 				modified = v.dateModified,
-				alastnm = "",
+				alastnm = '',
 			}
 		end
 	end
 end
 
 local function add_most_fields()
-	local query = "SELECT items.itemID, fields.fieldName, itemDataValues.value"
-		.. "  FROM items, fields, itemData, itemDataValues"
-		.. "  WHERE items.itemID = itemData.itemID"
-		.. "    and itemData.fieldID = fields.fieldID"
-		.. "    and itemData.valueID = itemDataValues.valueID"
+	local query = 'SELECT items.itemID, fields.fieldName, itemDataValues.value'
+		.. '  FROM items, fields, itemData, itemDataValues'
+		.. '  WHERE items.itemID = itemData.itemID'
+		.. '    and itemData.fieldID = fields.fieldID'
+		.. '    and itemData.valueID = itemDataValues.valueID'
 	local sql_data = get_sql_data(query)
 	if not sql_data then
 		return
@@ -440,11 +443,11 @@ local function add_most_fields()
 end
 
 local function add_authors()
-	local query = "SELECT items.itemID, creatorTypes.creatorType, creators.lastName, creators.firstName"
-		.. "  FROM items, itemCreators, creators, creatorTypes"
-		.. "  WHERE items.itemID = itemCreators.itemID"
-		.. "    and itemCreators.creatorID = creators.creatorID"
-		.. "    and itemCreators.creatorTypeID = creatorTypes.creatorTypeID"
+	local query = 'SELECT items.itemID, creatorTypes.creatorType, creators.lastName, creators.firstName'
+		.. '  FROM items, itemCreators, creators, creatorTypes'
+		.. '  WHERE items.itemID = itemCreators.itemID'
+		.. '    and itemCreators.creatorID = creators.creatorID'
+		.. '    and itemCreators.creatorTypeID = creatorTypes.creatorTypeID'
 
 	local sql_data = get_sql_data(query)
 	if not sql_data then
@@ -458,10 +461,10 @@ local function add_authors()
 				entry[v.itemID][v.creatorType] = { { v.lastName, v.firstName } }
 			end
 			-- Special field for citation seeking
-			if v.creatorType == "author" then
-				entry[v.itemID].alastnm = entry[v.itemID].alastnm .. ", " .. v.lastName
+			if v.creatorType == 'author' then
+				entry[v.itemID].alastnm = entry[v.itemID].alastnm .. ', ' .. v.lastName
 			else
-				local sought = { "author" }
+				local sought = { 'author' }
 				for _, c in pairs(_creators) do
 					if v.creatorType == c then
 						local flag = false
@@ -472,7 +475,7 @@ local function add_authors()
 							end
 						end
 						if not flag then
-							entry[v.itemID].alastnm = entry[v.itemID].alastnm .. ", " .. v.lastName
+							entry[v.itemID].alastnm = entry[v.itemID].alastnm .. ', ' .. v.lastName
 						end
 					end
 					table.insert(sought, c)
@@ -482,31 +485,31 @@ local function add_authors()
 	end
 
 	for _, v in pairs(entry) do
-		v.alastnm = v.alastnm:gsub("^, ", "")
+		v.alastnm = v.alastnm:gsub('^, ', '')
 	end
 end
 
 local function get_year(e)
 	local y
 	if e.date then
-		y = e.date:match("^([0-9][0-9][0-9][0-9])")
+		y = e.date:match('^([0-9][0-9][0-9][0-9])')
 	end
 	if not y and e.issueDate then
-		y = e.issueDate:match("^([0-9][0-9][0-9][0-9])")
+		y = e.issueDate:match('^([0-9][0-9][0-9][0-9])')
 	end
 	if y then
 		return y
 	else
-		return "????"
+		return '????'
 	end
 end
 
 local function calculate_ck(v, has_a, has_t, has_y)
 	local key = cite_template
 	if has_a then
-		local lastname = "No_author"
-		local lastnames = "No_author"
-		local creators = { "author" }
+		local lastname = 'No_author'
+		local lastnames = 'No_author'
+		local creators = { 'author' }
 		for _, x in pairs(_creators) do
 			table.insert(creators, x)
 		end
@@ -523,53 +526,53 @@ local function calculate_ck(v, has_a, has_t, has_y)
 			end
 		end
 		if n > 3 then
-			lastnames = lnms[1] .. "-etal"
+			lastnames = lnms[1] .. '-etal'
 		else
 			if n > 0 then
-				lastnames = table.concat(lnms, "-")
+				lastnames = table.concat(lnms, '-')
 			end
 		end
-		lastname = lastname:gsub("%W", "")
-		key = key:gsub("%{author%}", lastname:lower(), 1)
-		key = key:gsub("%{Author%}", lastname, 1)
-		key = key:gsub("%{authors%}", lastnames:lower(), 1)
-		key = key:gsub("%{Authors%}", lastnames, 1)
+		lastname = lastname:gsub('%W', '')
+		key = key:gsub('%{author%}', lastname:lower(), 1)
+		key = key:gsub('%{Author%}', lastname, 1)
+		key = key:gsub('%{authors%}', lastnames:lower(), 1)
+		key = key:gsub('%{Authors%}', lastnames, 1)
 	end
 
 	if has_t then
-		local ttl = v.title:gsub("[,;:\\.!?].*", "")
-		ttl = ttl:gsub("%s%s*", " ")
-		local titlew = ""
-		local ttl_ls = vim.split(ttl, " ")
+		local ttl = v.title:gsub('[,;:\\.!?].*', '')
+		ttl = ttl:gsub('%s%s*', ' ')
+		local titlew = ''
+		local ttl_ls = vim.split(ttl, ' ')
 		for _, t in pairs(ttl_ls) do
 			if not vim.tbl_contains(banned_words, t:lower()) then
 				titlew = t
 				break
 			end
 		end
-		key = key:gsub("%{title%}", titlew:lower())
-		key = key:gsub("%{Title%}", titlew)
+		key = key:gsub('%{title%}', titlew:lower())
+		key = key:gsub('%{Title%}', titlew)
 	end
 
 	if has_y then
-		key = key:gsub("%{year%}", v.year:gsub("^[0-9][0-9]", ""))
-		key = key:gsub("%{Year%}", v.year)
+		key = key:gsub('%{year%}', v.year:gsub('^[0-9][0-9]', ''))
+		key = key:gsub('%{Year%}', v.year)
 	end
 
 	-- Delete punctuation marks
-	key = key:gsub("[%./ -,:-@\\[-`{-~]", "")
+	key = key:gsub('[%./ -,:-@\\[-`{-~]', '')
 	return key
 end
 
 local function calculate_citekeys()
 	local ct = cite_template:lower()
-	local has_a = ct:find("author") and true or false
-	local has_t = ct:find("title") and true or false
-	local has_y = ct:find("year") and true or false
+	local has_a = ct:find('author') and true or false
+	local has_t = ct:find('title') and true or false
+	local has_y = ct:find('year') and true or false
 	for _, v in pairs(entry) do
 		v.year = get_year(v)
 		if not v.title then
-			v.title = "???"
+			v.title = '???'
 		end
 		if not v.citekey then
 			v.citekey = calculate_ck(v, has_a, has_t, has_y)
@@ -578,8 +581,8 @@ local function calculate_citekeys()
 end
 
 local function get_sequence_string(n)
-	local alphabet = "abcdefghijklmnopqrstuvwxyz"
-	local s = ""
+	local alphabet = 'abcdefghijklmnopqrstuvwxyz'
+	local s = ''
 	while n > 0 do
 		local remainder = (n - 1) % 26
 		s = string.sub(alphabet, remainder + 1, remainder + 1) .. s
@@ -589,26 +592,26 @@ local function get_sequence_string(n)
 end
 
 local function add_citekeys()
-	local kt = require("zotcite.config").get_key_type(vim.api.nvim_get_current_buf())
-	if kt == "better-bibtex" then
+	local kt = require('zotcite.config').get_key_type(vim.api.nvim_get_current_buf())
+	if kt == 'better-bibtex' then
 		local missing_ck = {}
 		for _, v in pairs(entry) do
 			if v.citationKey then
 				v.citekey = v.citationKey
 			else
-				table.insert(missing_ck, vim.inspect(v.author) .. " " .. vim.inspect(v.title))
+				table.insert(missing_ck, vim.inspect(v.author) .. ' ' .. vim.inspect(v.title))
 			end
 		end
 
 		if #missing_ck > 40 then
-			zwarn("Missing 'Citation Key' for " .. tostring(#missing_ck) .. " entries")
+			zwarn("Missing 'Citation Key' for " .. tostring(#missing_ck) .. ' entries')
 		elseif #missing_ck > 0 then
-			zwarn("Missing 'Citation Key' for:\n" .. table.concat(missing_ck, "\n"))
+			zwarn("Missing 'Citation Key' for:\n" .. table.concat(missing_ck, '\n'))
 		end
 	end
 
 	calculate_citekeys()
-	if kt == "template" then
+	if kt == 'template' then
 		-- Fix duplicates
 		for k1, v1 in pairs(entry) do
 			local dup = { v1 }
@@ -632,7 +635,7 @@ local function add_citekeys()
 end
 
 local function delete_items()
-	local sql_data = get_sql_data("SELECT itemID FROM deletedItems")
+	local sql_data = get_sql_data('SELECT itemID FROM deletedItems')
 	if not sql_data then
 		return
 	end
@@ -650,31 +653,31 @@ local function delete_items()
 end
 
 local function sanitize_markdown(s)
-	s = s:gsub("%[", "\\[")
-	s = s:gsub("%]", "\\]")
-	s = s:gsub("@", "\\@")
-	s = s:gsub("%*", "\\*")
-	s = s:gsub("_", "\\_")
+	s = s:gsub('%[', '\\[')
+	s = s:gsub('%]', '\\]')
+	s = s:gsub('@', '\\@')
+	s = s:gsub('%*', '\\*')
+	s = s:gsub('_', '\\_')
 	return s
 end
 
 local function sanitize_latex(s)
-	s = s:gsub("\\", "TeXtBacKsLasH")
-	s = s:gsub("%%", "\\%%")
-	s = s:gsub("&", "\\&")
-	s = s:gsub("%$", "\\$")
-	s = s:gsub("#", "\\#")
-	s = s:gsub("_", "\\_")
-	s = s:gsub("{", "\\{")
-	s = s:gsub("}", "\\}")
-	s = s:gsub("~", "\\textasciitilde{}")
-	s = s:gsub("%^", "\\textasciicircum{}")
-	s = s:gsub("TeXtBacKsLasH", "\\textbackslash{}")
+	s = s:gsub('\\', 'TeXtBacKsLasH')
+	s = s:gsub('%%', '\\%%')
+	s = s:gsub('&', '\\&')
+	s = s:gsub('%$', '\\$')
+	s = s:gsub('#', '\\#')
+	s = s:gsub('_', '\\_')
+	s = s:gsub('{', '\\{')
+	s = s:gsub('}', '\\}')
+	s = s:gsub('~', '\\textasciitilde{}')
+	s = s:gsub('%^', '\\textasciicircum{}')
+	s = s:gsub('TeXtBacKsLasH', '\\textbackslash{}')
 	return s
 end
 
 local function sanitize(s)
-	if vim.tbl_contains({ "tex", "rnoweb" }, vim.bo.filetype) then
+	if vim.tbl_contains({ 'tex', 'rnoweb' }, vim.bo.filetype) then
 		return sanitize_latex(s)
 	end
 	return sanitize_markdown(s)
@@ -685,20 +688,20 @@ end
 ---@return table
 local function get_bib_ref(item, ktype)
 	local e = {}
-	e = vim.tbl_extend("force", e, item)
+	e = vim.tbl_extend('force', e, item)
 
 	if config.hook and config.hook.bib_ref then
 		e = config.hook.bib_ref(e)
 	end
 
 	-- Fix the type
-	if e["etype"] and _zbt and _zbt[e["etype"]] then
-		e["etype"] = e["etype"]:gsub(e["etype"], _zbt[e["etype"]])
+	if e['etype'] and _zbt and _zbt[e['etype']] then
+		e['etype'] = e['etype']:gsub(e['etype'], _zbt[e['etype']])
 	end
 
 	-- Escape quotes of all fields
 	for f, v in pairs(e) do
-		if type(v) == "string" then
+		if type(v) == 'string' then
 			e[f] = v:gsub('"', '\\"')
 		end
 	end
@@ -715,95 +718,95 @@ local function get_bib_ref(item, ktype)
 		end
 	end
 
-	if e["etype"] == "Article" and e["booktitle"] then
-		e["journal"] = e["booktitle"]
-		e["booktitle"] = nil
+	if e['etype'] == 'Article' and e['booktitle'] then
+		e['journal'] = e['booktitle']
+		e['booktitle'] = nil
 	end
-	if e["etype"] == "InCollection" and not e["editor"] then
-		e["etype"] = "InBook"
+	if e['etype'] == 'InCollection' and not e['editor'] then
+		e['etype'] = 'InBook'
 	end
 
 	for _, aa in pairs({
-		"title",
-		"journal",
-		"booktitle",
-		"journalAbbreviation",
-		"address",
-		"publisher",
+		'title',
+		'journal',
+		'booktitle',
+		'journalAbbreviation',
+		'address',
+		'publisher',
 	}) do
 		if e[aa] then
 			e[aa] = string.gsub(e[aa], '\\"', '"')
-			e[aa] = string.gsub(e[aa], "\\\\", "\1")
-			e[aa] = string.gsub(e[aa], "([&%%$#_%[%]{}])", "\\%1")
-			e[aa] = string.gsub(e[aa], "\1", "{\\\\textbackslash}")
-			e[aa] = string.gsub(e[aa], "<i>(.-)</i>", "\\\\textit{%1}")
-			e[aa] = string.gsub(e[aa], "<b>(.-)</b>", "\\\\textbf{%1}")
-			e[aa] = string.gsub(e[aa], "<sub>(.-)</sub>", "$_{\\\\textrm{%1}}$")
-			e[aa] = string.gsub(e[aa], "<sup>(.-)</sup>", "$^{\\\\textrm{%1}}$")
-			e[aa] = string.gsub(e[aa], '<span style="font%-variant:small%-caps;">(.-)</span>', "\\\\textsc{%1}")
-			e[aa] = string.gsub(e[aa], '<span class="nocase">(.-)</span>', "{%1}")
-			e[aa] = string.gsub(e[aa], "\n", " ")
+			e[aa] = string.gsub(e[aa], '\\\\', '\1')
+			e[aa] = string.gsub(e[aa], '([&%%$#_%[%]{}])', '\\%1')
+			e[aa] = string.gsub(e[aa], '\1', '{\\\\textbackslash}')
+			e[aa] = string.gsub(e[aa], '<i>(.-)</i>', '\\\\textit{%1}')
+			e[aa] = string.gsub(e[aa], '<b>(.-)</b>', '\\\\textbf{%1}')
+			e[aa] = string.gsub(e[aa], '<sub>(.-)</sub>', '$_{\\\\textrm{%1}}$')
+			e[aa] = string.gsub(e[aa], '<sup>(.-)</sup>', '$^{\\\\textrm{%1}}$')
+			e[aa] = string.gsub(e[aa], '<span style="font%-variant:small%-caps;">(.-)</span>', '\\\\textsc{%1}')
+			e[aa] = string.gsub(e[aa], '<span class="nocase">(.-)</span>', '{%1}')
+			e[aa] = string.gsub(e[aa], '\n', ' ')
 		end
 	end
 
-	local ekey = ktype == "zotero" and e.zotkey or e.citekey
-	local ref = { "@" .. e["etype"] .. "{" .. ekey .. "," }
+	local ekey = ktype == 'zotero' and e.zotkey or e.citekey
+	local ref = { '@' .. e['etype'] .. '{' .. ekey .. ',' }
 	for _, aa in pairs({
-		"author",
-		"editor",
-		"contributor",
-		"translator",
-		"container-author",
+		'author',
+		'editor',
+		'contributor',
+		'translator',
+		'container-author',
 	}) do
 		if e[aa] then
 			local names = {}
 			for _, pair in pairs(e[aa]) do
 				local last, first = pair[1], pair[2]
-				if first and first ~= "" then
-					table.insert(names, last .. ", " .. first)
+				if first and first ~= '' then
+					table.insert(names, last .. ', ' .. first)
 				else
-					table.insert(names, "{" .. last .. "}")
+					table.insert(names, '{' .. last .. '}')
 				end
 			end
-			table.insert(ref, "  " .. aa .. " = {" .. table.concat(names, " and ") .. "},")
+			table.insert(ref, '  ' .. aa .. ' = {' .. table.concat(names, ' and ') .. '},')
 		end
 	end
-	if e["issued"] then
-		local ds = e["issued"]
-		ds = ds:gsub(" .*", "")
-		local d = str_split(ds, "-")
-		if d[1] ~= "0000" then
-			table.insert(ref, "  year = {" .. e["year"] .. "},")
-			if d[2] ~= "00" then
-				table.insert(ref, "  month = {" .. d[2] .. "},")
+	if e['issued'] then
+		local ds = e['issued']
+		ds = ds:gsub(' .*', '')
+		local d = str_split(ds, '-')
+		if d[1] ~= '0000' then
+			table.insert(ref, '  year = {' .. e['year'] .. '},')
+			if d[2] ~= '00' then
+				table.insert(ref, '  month = {' .. d[2] .. '},')
 			end
-			if d[3] ~= "00" then
-				table.insert(ref, "  day = {" .. d[3] .. "},")
+			if d[3] ~= '00' then
+				table.insert(ref, '  day = {' .. d[3] .. '},')
 			end
 		end
 	end
-	if e["urldate"] then
-		e["urldate"] = string.gsub(e["urldate"], " .*", "")
+	if e['urldate'] then
+		e['urldate'] = string.gsub(e['urldate'], ' .*', '')
 	end
-	if e["pages"] then
-		e["pages"] = string.gsub(e["pages"], "([0-9])-([0-9])", "%1--%2")
+	if e['pages'] then
+		e['pages'] = string.gsub(e['pages'], '([0-9])-([0-9])', '%1--%2')
 	end
 	local dont = {
-		"added",
-		"citationKey",
-		"zotkey",
-		"citekey",
-		"etype",
-		"issued",
-		"abstract",
-		"collection",
-		"author",
-		"editor",
-		"contributor",
-		"translator",
-		"alastnm",
-		"container-author",
-		"year",
+		'added',
+		'citationKey',
+		'zotkey',
+		'citekey',
+		'etype',
+		'issued',
+		'abstract',
+		'collection',
+		'author',
+		'editor',
+		'contributor',
+		'translator',
+		'alastnm',
+		'container-author',
+		'year',
 	}
 	for _, v in pairs(exclude_fields or {}) do
 		table.insert(dont, v)
@@ -825,11 +828,11 @@ local function get_bib_ref(item, ktype)
 	table.sort(fkeys)
 	for _, f in ipairs(fkeys) do
 		local val = e[f]
-		local v = tostring(val):gsub("\n", " ")
-		table.insert(ref, "  " .. f .. " = {" .. v .. "},")
+		local v = tostring(val):gsub('\n', ' ')
+		table.insert(ref, '  ' .. f .. ' = {' .. v .. '},')
 	end
-	table.insert(ref, "}")
-	table.insert(ref, "")
+	table.insert(ref, '}')
+	table.insert(ref, '')
 	return ref
 end
 
@@ -841,7 +844,7 @@ local function get_bib(keys, ktype)
 	local ref = {}
 	for _, k in pairs(keys) do
 		for _, e in pairs(entry) do
-			local key = ktype == "zotero" and e.zotkey or e.citekey
+			local key = ktype == 'zotero' and e.zotkey or e.citekey
 			if k == key then
 				ref[k] = get_bib_ref(e, ktype)
 			end
@@ -859,16 +862,16 @@ end
 function M.update_bib(zkeys, bibf, ktype, verbose)
 	local bib = {}
 
-	local f = io.open(bibf, "r")
+	local f = io.open(bibf, 'r')
 	if f then
 		if verbose then
 			zwarn('zotcite: updating "' .. tostring(bibf) .. '"\n')
 		end
 		local key = nil
 		for line in f:lines() do
-			if string.sub(line, 1, 1) == "@" then
-				local clean_line = string.gsub(line, ",%s*$", "")
-				key = string.gsub(clean_line, "^@.*{", "")
+			if string.sub(line, 1, 1) == '@' then
+				local clean_line = string.gsub(line, ',%s*$', '')
+				key = string.gsub(clean_line, '^@.*{', '')
 				bib[key] = {}
 			end
 			if key then
@@ -889,7 +892,7 @@ function M.update_bib(zkeys, bibf, ktype, verbose)
 		bib[k] = v
 	end
 
-	f = io.open(bibf, "w")
+	f = io.open(bibf, 'w')
 	if f then
 		local keys = {}
 		for k in pairs(bib) do
@@ -897,7 +900,7 @@ function M.update_bib(zkeys, bibf, ktype, verbose)
 		end
 		table.sort(keys)
 		for _, k in ipairs(keys) do
-			f:write(table.concat(bib[k], "\n") .. "\n")
+			f:write(table.concat(bib[k], '\n') .. '\n')
 		end
 		f:close()
 	end
@@ -908,34 +911,34 @@ end
 ---@return table | nil, string
 function M.get_attachment(key)
 	local attachments = {}
-	local kt = require("zotcite.config").get_key_type(vim.api.nvim_get_current_buf())
-	local field = kt == "zotero" and "zotkey" or "citekey"
+	local kt = require('zotcite.config').get_key_type(vim.api.nvim_get_current_buf())
+	local field = kt == 'zotero' and 'zotkey' or 'citekey'
 	for k, _ in pairs(entry) do
 		if entry[k][field] == key then
-			local query = "SELECT items.itemID, items.key, itemAttachments.path"
-				.. " FROM items, itemAttachments"
+			local query = 'SELECT items.itemID, items.key, itemAttachments.path'
+				.. ' FROM items, itemAttachments'
 				.. " WHERE items.itemID = itemAttachments.itemID and itemAttachments.parentItemID = '"
 				.. k
 				.. "'"
 			local sql_data = get_sql_data(query)
 			if not sql_data then
-				return nil, "SQL query failed"
+				return nil, 'SQL query failed'
 			end
 			for _, v in pairs(sql_data) do
-				if type(v.path) == "string" then
+				if type(v.path) == 'string' then
 					table.insert(attachments, v)
 				else
-					zwarn("Path is not a string: " .. vim.inspect(v.path))
+					zwarn('Path is not a string: ' .. vim.inspect(v.path))
 				end
 			end
 
 			if #attachments == 0 then
-				return nil, "No attachments found"
+				return nil, 'No attachments found'
 			end
-			return attachments, ""
+			return attachments, ''
 		end
 	end
-	return nil, "Citation key not found"
+	return nil, 'Citation key not found'
 end
 
 ---Collect every citation key known to the Zotero library.
@@ -943,8 +946,8 @@ end
 function M.get_all_citations()
 	-- Return a list of all [zotkey, citekey].
 	local res = {}
-	local kt = require("zotcite.config").get_key_type(vim.api.nvim_get_current_buf())
-	if kt == "zotero" then
+	local kt = require('zotcite.config').get_key_type(vim.api.nvim_get_current_buf())
+	if kt == 'zotero' then
 		for _, e in pairs(entry) do
 			res[e.zotkey] = e.citekey
 		end
@@ -953,7 +956,7 @@ function M.get_all_citations()
 			if e.citekey and e.zotkey then
 				res[e.citekey] = e.zotkey
 			else
-				zwarn("Missing citation key for itemID " .. tostring(k))
+				zwarn('Missing citation key for itemID ' .. tostring(k))
 			end
 		end
 	end
@@ -964,15 +967,15 @@ end
 ---Respects `config.sort_key` ('dateModified' or 'dateAdded', default 'dateModified').
 ---@return string[] citations sorted citation keys
 function M.get_sorted_citations()
-	local sort_key = config.sort_key or "dateModified"
+	local sort_key = config.sort_key or 'dateModified'
 	-- Map sort_key to entry field.
-	local field = sort_key == "dateAdded" and "added" or "modified"
+	local field = sort_key == 'dateAdded' and 'added' or 'modified'
 	local items = {}
-	local kt = require("zotcite.config").get_key_type(vim.api.nvim_get_current_buf())
+	local kt = require('zotcite.config').get_key_type(vim.api.nvim_get_current_buf())
 	for _, e in pairs(entry) do
-		local key = kt == "zotero" and e.zotkey or e.citekey
+		local key = kt == 'zotero' and e.zotkey or e.citekey
 		if key then
-			table.insert(items, { key = key, sortval = e[field] or "" })
+			table.insert(items, { key = key, sortval = e[field] or '' })
 		end
 	end
 	-- Most recent first.
@@ -995,31 +998,31 @@ end
 function M.open_attachment(key)
 	local attachments, err = M.get_attachment(key)
 	if not attachments then
-		return false, err or "No attachments found"
+		return false, err or 'No attachments found'
 	end
 	local att = attachments[1]
 	if not att or not att.path then
-		return false, "Attachment path unavailable"
+		return false, 'Attachment path unavailable'
 	end
 
-	local open_cmd = config.open_cmd or (vim.uv.os_uname().sysname == "Darwin" and "open" or "xdg-open")
+	local open_cmd = config.open_cmd or (vim.uv.os_uname().sysname == 'Darwin' and 'open' or 'xdg-open')
 
 	if config.open_in_zotero and att.key then
 		-- Use Zotero's URL scheme to open in the desktop app.
-		local zotero_url = "zotero://open-pdf/library/items/" .. att.key
+		local zotero_url = 'zotero://open-pdf/library/items/' .. att.key
 		vim.system({ open_cmd, zotero_url }, { detach = true })
-		return true, "Opened in Zotero"
+		return true, 'Opened in Zotero'
 	end
 
 	-- Fall back to opening the file directly.
 	local path = att.path
 	-- Handle Zotero's storage: prefix.
-	if path:sub(1, 8) == "storage:" then
-		local attach_dir = config.attach_dir or ""
-		path = attach_dir .. "/" .. path:sub(9)
+	if path:sub(1, 8) == 'storage:' then
+		local attach_dir = config.attach_dir or ''
+		path = attach_dir .. '/' .. path:sub(9)
 	end
 	vim.system({ open_cmd, path }, { detach = true })
-	return true, "Opened: " .. path
+	return true, 'Opened: ' .. path
 end
 
 local get_ref_data_template = function(citekey)
@@ -1044,8 +1047,8 @@ end
 ---@param key string the citation key to look up
 ---@return table|nil ref the reference entry, or nil when unknown
 function M.get_ref_data(key)
-	local kt = require("zotcite.config").get_key_type(vim.api.nvim_get_current_buf())
-	if kt == "zotero" then
+	local kt = require('zotcite.config').get_key_type(vim.api.nvim_get_current_buf())
+	if kt == 'zotero' then
 		return get_ref_data_zotkey(key)
 	else
 		return get_ref_data_template(key)
@@ -1053,12 +1056,12 @@ function M.get_ref_data(key)
 end
 
 local get_ft_lang = function()
-	if vim.tbl_contains({ "tex", "rnoweb" }, vim.bo.filetype) then
-		return "latex"
-	elseif vim.bo.filetype == "typst" then
-		return "typst"
+	if vim.tbl_contains({ 'tex', 'rnoweb' }, vim.bo.filetype) then
+		return 'latex'
+	elseif vim.bo.filetype == 'typst' then
+		return 'typst'
 	end
-	return "markdown"
+	return 'markdown'
 end
 
 --- Get year-page separator
@@ -1067,12 +1070,12 @@ end
 local function get_ypsep(lang)
 	local ypsep = config.year_page_sep
 	if not ypsep then
-		if lang == "markdown" then
-			ypsep = ", p. "
-		elseif lang == "typst" then
-			ypsep = "p. "
+		if lang == 'markdown' then
+			ypsep = ', p. '
+		elseif lang == 'typst' then
+			ypsep = 'p. '
 		else
-			ypsep = "p.~"
+			ypsep = 'p.~'
 		end
 	end
 	return ypsep
@@ -1105,22 +1108,22 @@ function M.get_annotations(key, offset)
 		return
 	end
 
-	local query = "SELECT itemAttachments.itemID, itemAttachments.parentItemID,"
-		.. "\n  itemAnnotations.parentItemID, itemAnnotations.type,"
-		.. "\n  itemAnnotations.position, itemAnnotations.pageLabel,"
-		.. "\n  itemAnnotations.authorName, itemAnnotations.text,"
-		.. "\n  itemAnnotations.comment"
-		.. "\nFROM itemAttachments, itemAnnotations"
-		.. "\nWHERE itemAttachments.parentItemID = "
+	local query = 'SELECT itemAttachments.itemID, itemAttachments.parentItemID,'
+		.. '\n  itemAnnotations.parentItemID, itemAnnotations.type,'
+		.. '\n  itemAnnotations.position, itemAnnotations.pageLabel,'
+		.. '\n  itemAnnotations.authorName, itemAnnotations.text,'
+		.. '\n  itemAnnotations.comment'
+		.. '\nFROM itemAttachments, itemAnnotations'
+		.. '\nWHERE itemAttachments.parentItemID = '
 		.. key_id
-		.. " and itemAnnotations.parentItemID = itemAttachments.ItemID"
+		.. ' and itemAnnotations.parentItemID = itemAttachments.ItemID'
 	local sql_data = get_sql_data(query)
 	if not sql_data then
 		return
 	end
 
-	local kt = require("zotcite.config").get_key_type(vim.api.nvim_get_current_buf())
-	local ckey = kt == "zotero" and key or entry[key_id].citekey
+	local kt = require('zotcite.config').get_key_type(vim.api.nvim_get_current_buf())
+	local ckey = kt == 'zotero' and key or entry[key_id].citekey
 	-- Year-page separator
 	local s = get_ypsep(lang)
 
@@ -1154,38 +1157,38 @@ function M.get_annotations(key, offset)
 	for _, v in pairs(notes) do
 		if v.c then
 			local txt = sanitize(v.c)
-			if lang == "latex" then
-				txt = string.format("%s [comment on \\citet[%s%s]{%s}]", txt, s, v.p, ckey)
-			elseif lang == "typst" then
+			if lang == 'latex' then
+				txt = string.format('%s [comment on \\citet[%s%s]{%s}]', txt, s, v.p, ckey)
+			elseif lang == 'typst' then
 				txt = string.format('%s [comment on #cite(<%s>, supplement: "%s%s")]', txt, ckey, s, v.p)
 			else
-				txt = string.format("%s [comment on @%s%s%s]", txt, ckey, s, v.p)
+				txt = string.format('%s [comment on @%s%s%s]', txt, ckey, s, v.p)
 			end
 			table.insert(lines, txt)
-			table.insert(lines, "")
+			table.insert(lines, '')
 		end
 		if v.t then
 			local txt = sanitize(v.t)
-			if lang == "latex" then
-				table.insert(lines, "\\begin{quote}")
-				txt = string.format("%s \\cite[%s%s]{%s}", txt, s, v.p, ckey)
+			if lang == 'latex' then
+				table.insert(lines, '\\begin{quote}')
+				txt = string.format('%s \\cite[%s%s]{%s}', txt, s, v.p, ckey)
 				table.insert(lines, txt)
-				table.insert(lines, "\\end{quote}")
-			elseif lang == "typst" then
+				table.insert(lines, '\\end{quote}')
+			elseif lang == 'typst' then
 				txt = string.format('#quote[%s] #cite(<%s>, supplement: "%s%s")', txt, ckey, s, v.p)
 				table.insert(lines, txt)
 			else
-				txt = string.format("> %s [@%s%s%s]", txt, ckey, s, v.p)
+				txt = string.format('> %s [@%s%s%s]', txt, ckey, s, v.p)
 				table.insert(lines, txt)
 			end
-			table.insert(lines, "")
+			table.insert(lines, '')
 		end
 	end
 
 	local repl = {}
 	for _, v in pairs(lines) do
-		if v:find("\n") then
-			local vlist = vim.split(v, "\n")
+		if v:find('\n') then
+			local vlist = vim.split(v, '\n')
 			for _, v2 in pairs(vlist) do
 				table.insert(repl, v2)
 			end
@@ -1202,42 +1205,42 @@ end
 ---@return string
 local notes_to_tex = function(notes)
 	-- Year-page separator
-	local ypsep = get_ypsep("latex")
+	local ypsep = get_ypsep('latex')
 
-	notes = notes:gsub("<h1>(.-)</h1>", "\\section{%1}\n")
-	notes = notes:gsub("<h2>(.-)</h2>", "\\subsection{%1}\n")
-	notes = notes:gsub("<h3>(.-)</h3>", "\\subsubsection{%1}\n")
-	notes = notes:gsub("<h4>(.-)</h4>", "\\subsubsection{%1}\n")
-	notes = notes:gsub("<h5>(.-)</h5>", "\\subsubsection{%1}\n")
-	notes = notes:gsub("<strong>(.-)</strong>", "\\textbf{%1}")
-	notes = notes:gsub("<b>(.-)</b>", "\\textbf{%1}")
-	notes = notes:gsub("<em>(.-)</em>", "\\em{%1}")
-	notes = notes:gsub("<i>(.-)</i>", "\\em{%1}")
-	notes = notes:gsub('<span style="text%-decoration: line%-through">(.-)</span>', "\\strikethrough{%1}")
-	notes = notes:gsub(' rel="noopener noreferrer nofollow"', "")
-	notes = notes:gsub('<a href="(.-)">(.-)</a>', "\\href{%1}{%2}")
-	notes = notes:gsub('%(<span class="citation%-item">.-</span>%)', "")
+	notes = notes:gsub('<h1>(.-)</h1>', '\\section{%1}\n')
+	notes = notes:gsub('<h2>(.-)</h2>', '\\subsection{%1}\n')
+	notes = notes:gsub('<h3>(.-)</h3>', '\\subsubsection{%1}\n')
+	notes = notes:gsub('<h4>(.-)</h4>', '\\subsubsection{%1}\n')
+	notes = notes:gsub('<h5>(.-)</h5>', '\\subsubsection{%1}\n')
+	notes = notes:gsub('<strong>(.-)</strong>', '\\textbf{%1}')
+	notes = notes:gsub('<b>(.-)</b>', '\\textbf{%1}')
+	notes = notes:gsub('<em>(.-)</em>', '\\em{%1}')
+	notes = notes:gsub('<i>(.-)</i>', '\\em{%1}')
+	notes = notes:gsub('<span style="text%-decoration: line%-through">(.-)</span>', '\\strikethrough{%1}')
+	notes = notes:gsub(' rel="noopener noreferrer nofollow"', '')
+	notes = notes:gsub('<a href="(.-)">(.-)</a>', '\\href{%1}{%2}')
+	notes = notes:gsub('%(<span class="citation%-item">.-</span>%)', '')
 	notes = notes:gsub(
 		'<span class="citation" data%-citation=".-items%%2F(.-)%%.-locator%%22%%3A%%22(.-)%%22.-">.-</span>',
-		"\\cite[" .. ypsep .. "%2]{%1}"
+		'\\cite[' .. ypsep .. '%2]{%1}'
 	)
-	notes = notes:gsub('<span class="citation" data%-citation=".-items%%2F(.-)%%.-">', "\\cite{%1}")
-	notes = notes:gsub("<li>%s*(.-)%s*</li>", "\n  \\item %1")
-	notes = notes:gsub("<ul>(.-)</ul>", "\n\\begin{itemize}%1\\end{itemize}\n")
-	notes = notes:gsub("<ol>(.-)</ol>", "\n\\begin{enumerate}%1\\end{enumerate}\n")
-	notes = notes:gsub("<blockquote>%s*(.-)%s*</blockquote>", "\n\\begin{quote}\n%1\n\\end{quote}\n")
-	notes = notes:gsub('<pre class="math">(.-)</pre>', "\n%1\n")
-	notes = notes:gsub("<pre>(.-)</pre>", "\n\\begin{verbatim}\n%1\nend{verbatim}\n")
-	notes = notes:gsub("<br/>", "\\linebreak\n")
-	notes = notes:gsub("<br>", "\\linebreak\n")
-	notes = notes:gsub("<p>(.-)</p>", "%1\n\n")
-	notes = notes:gsub(' class="highlight" data%-annotation=".-"(.-)', "")
-	notes = notes:gsub("<div .->", "")
-	notes = notes:gsub("</div>", "")
-	notes = notes:gsub("<span>", "")
-	notes = notes:gsub("</span>", "")
-	notes = notes:gsub("\n\n\n", "\n\n")
-	return notes .. "\n"
+	notes = notes:gsub('<span class="citation" data%-citation=".-items%%2F(.-)%%.-">', '\\cite{%1}')
+	notes = notes:gsub('<li>%s*(.-)%s*</li>', '\n  \\item %1')
+	notes = notes:gsub('<ul>(.-)</ul>', '\n\\begin{itemize}%1\\end{itemize}\n')
+	notes = notes:gsub('<ol>(.-)</ol>', '\n\\begin{enumerate}%1\\end{enumerate}\n')
+	notes = notes:gsub('<blockquote>%s*(.-)%s*</blockquote>', '\n\\begin{quote}\n%1\n\\end{quote}\n')
+	notes = notes:gsub('<pre class="math">(.-)</pre>', '\n%1\n')
+	notes = notes:gsub('<pre>(.-)</pre>', '\n\\begin{verbatim}\n%1\nend{verbatim}\n')
+	notes = notes:gsub('<br/>', '\\linebreak\n')
+	notes = notes:gsub('<br>', '\\linebreak\n')
+	notes = notes:gsub('<p>(.-)</p>', '%1\n\n')
+	notes = notes:gsub(' class="highlight" data%-annotation=".-"(.-)', '')
+	notes = notes:gsub('<div .->', '')
+	notes = notes:gsub('</div>', '')
+	notes = notes:gsub('<span>', '')
+	notes = notes:gsub('</span>', '')
+	notes = notes:gsub('\n\n\n', '\n\n')
+	return notes .. '\n'
 end
 
 --- Convert HTML to Markdown
@@ -1245,42 +1248,42 @@ end
 ---@return string
 local notes_to_md = function(notes)
 	-- Year-page separator
-	local ypsep = get_ypsep("markdown")
+	local ypsep = get_ypsep('markdown')
 
-	notes = notes:gsub("<h1>(.-)</h1>", "# %1\n")
-	notes = notes:gsub("<h2>(.-)</h2>", "## %1\n")
-	notes = notes:gsub("<h3>(.-)</h3>", "### %1\n")
-	notes = notes:gsub("<h4>(.-)</h4>", "#### %1\n")
-	notes = notes:gsub("<h5>(.-)</h5>", "##### %1\n")
-	notes = notes:gsub("<strong>(.-)</strong>", "**%1**")
-	notes = notes:gsub("<b>(.-)</b>", "**%1**")
-	notes = notes:gsub("<em>(.-)</em>", "*%1*")
-	notes = notes:gsub("<i>(.-)</i>", "*%1*")
-	notes = notes:gsub('<span style="text%-decoration: line%-through">(.-)</span>', "~~%1~~")
-	notes = notes:gsub(' rel="noopener noreferrer nofollow"', "")
-	notes = notes:gsub('<a href="(.-)">(.-)</a>', "[%2](%1)")
-	notes = notes:gsub('%(<span class="citation%-item">.-</span>%)', "")
+	notes = notes:gsub('<h1>(.-)</h1>', '# %1\n')
+	notes = notes:gsub('<h2>(.-)</h2>', '## %1\n')
+	notes = notes:gsub('<h3>(.-)</h3>', '### %1\n')
+	notes = notes:gsub('<h4>(.-)</h4>', '#### %1\n')
+	notes = notes:gsub('<h5>(.-)</h5>', '##### %1\n')
+	notes = notes:gsub('<strong>(.-)</strong>', '**%1**')
+	notes = notes:gsub('<b>(.-)</b>', '**%1**')
+	notes = notes:gsub('<em>(.-)</em>', '*%1*')
+	notes = notes:gsub('<i>(.-)</i>', '*%1*')
+	notes = notes:gsub('<span style="text%-decoration: line%-through">(.-)</span>', '~~%1~~')
+	notes = notes:gsub(' rel="noopener noreferrer nofollow"', '')
+	notes = notes:gsub('<a href="(.-)">(.-)</a>', '[%2](%1)')
+	notes = notes:gsub('%(<span class="citation%-item">.-</span>%)', '')
 	notes = notes:gsub(
 		'<span class="citation" data%-citation=".-items%%2F(.-)%%.-locator%%22%%3A%%22(.-)%%22.-">.-</span>',
-		"[@%1" .. ypsep .. "%2]"
+		'[@%1' .. ypsep .. '%2]'
 	)
-	notes = notes:gsub('<span class="citation" data%-citation=".-items%%2F(.-)%%.-">', "@%1")
-	notes = notes:gsub("<li>%s*(.-)%s*</li>", "\n  - %1")
-	notes = notes:gsub("<ul>(.-)</ul>", "\n%1\n")
-	notes = notes:gsub("<ol>(.-)</ol>", "\n%1\n")
-	notes = notes:gsub("<blockquote>%s*(.-)%s*</blockquote>", "\n> %1\n")
-	notes = notes:gsub('<pre class="math">(.-)</pre>', "\n%1\n")
-	notes = notes:gsub("<pre>(.-)</pre>", "\n```\n%1\n```\n")
-	notes = notes:gsub("<br/>", "\n\n")
-	notes = notes:gsub("<br>", "\n\n")
-	notes = notes:gsub("<p>(.-)</p>", "%1\n\n")
-	notes = notes:gsub(' class="highlight" data%-annotation=".-"(.-)', "")
-	notes = notes:gsub("<div .->", "")
-	notes = notes:gsub("</div>", "")
-	notes = notes:gsub("<span>", "")
-	notes = notes:gsub("</span>", "")
-	notes = notes:gsub("\n\n\n", "\n\n")
-	return notes .. "\n"
+	notes = notes:gsub('<span class="citation" data%-citation=".-items%%2F(.-)%%.-">', '@%1')
+	notes = notes:gsub('<li>%s*(.-)%s*</li>', '\n  - %1')
+	notes = notes:gsub('<ul>(.-)</ul>', '\n%1\n')
+	notes = notes:gsub('<ol>(.-)</ol>', '\n%1\n')
+	notes = notes:gsub('<blockquote>%s*(.-)%s*</blockquote>', '\n> %1\n')
+	notes = notes:gsub('<pre class="math">(.-)</pre>', '\n%1\n')
+	notes = notes:gsub('<pre>(.-)</pre>', '\n```\n%1\n```\n')
+	notes = notes:gsub('<br/>', '\n\n')
+	notes = notes:gsub('<br>', '\n\n')
+	notes = notes:gsub('<p>(.-)</p>', '%1\n\n')
+	notes = notes:gsub(' class="highlight" data%-annotation=".-"(.-)', '')
+	notes = notes:gsub('<div .->', '')
+	notes = notes:gsub('</div>', '')
+	notes = notes:gsub('<span>', '')
+	notes = notes:gsub('</span>', '')
+	notes = notes:gsub('\n\n\n', '\n\n')
+	return notes .. '\n'
 end
 
 --- Convert HTML to Typst
@@ -1288,42 +1291,42 @@ end
 ---@return string
 local notes_to_typ = function(notes)
 	-- Year-page separator
-	local ypsep = get_ypsep("typst")
+	local ypsep = get_ypsep('typst')
 
-	notes = notes:gsub("<h1>(.-)</h1>", "= %1\n")
-	notes = notes:gsub("<h2>(.-)</h2>", "== %1\n")
-	notes = notes:gsub("<h3>(.-)</h3>", "=== %1\n")
-	notes = notes:gsub("<h4>(.-)</h4>", "==== %1\n")
-	notes = notes:gsub("<h5>(.-)</h5>", "===== %1\n")
-	notes = notes:gsub("<strong>(.-)</strong>", "*%1*")
-	notes = notes:gsub("<b>(.-)</b>", "*%1*")
-	notes = notes:gsub("<em>(.-)</em>", "_%1_")
-	notes = notes:gsub("<i>(.-)</i>", "_%1_")
-	notes = notes:gsub('<span style="text%-decoration: line%-through">(.-)</span>', "~~%1~~")
-	notes = notes:gsub(' rel="noopener noreferrer nofollow"', "")
+	notes = notes:gsub('<h1>(.-)</h1>', '= %1\n')
+	notes = notes:gsub('<h2>(.-)</h2>', '== %1\n')
+	notes = notes:gsub('<h3>(.-)</h3>', '=== %1\n')
+	notes = notes:gsub('<h4>(.-)</h4>', '==== %1\n')
+	notes = notes:gsub('<h5>(.-)</h5>', '===== %1\n')
+	notes = notes:gsub('<strong>(.-)</strong>', '*%1*')
+	notes = notes:gsub('<b>(.-)</b>', '*%1*')
+	notes = notes:gsub('<em>(.-)</em>', '_%1_')
+	notes = notes:gsub('<i>(.-)</i>', '_%1_')
+	notes = notes:gsub('<span style="text%-decoration: line%-through">(.-)</span>', '~~%1~~')
+	notes = notes:gsub(' rel="noopener noreferrer nofollow"', '')
 	notes = notes:gsub('<a href="(.-)">(.-)</a>', '#link("%1")[%2]')
-	notes = notes:gsub('%(<span class="citation%-item">.-</span>%)', "")
+	notes = notes:gsub('%(<span class="citation%-item">.-</span>%)', '')
 	notes = notes:gsub(
 		'<span class="citation" data%-citation=".-items%%2F(.-)%%.-locator%%22%%3A%%22(.-)%%22.-">.-</span>',
 		'#cite(<%1>, supplement: "' .. ypsep .. '%2", form: "normal")'
 	)
-	notes = notes:gsub('<span class="citation" data%-citation=".-items%%2F(.-)%%.-">', "@%1")
-	notes = notes:gsub("<li>%s*(.-)%s*</li>", "\n  - %1")
-	notes = notes:gsub("<ul>(.-)</ul>", "\n%1\n")
-	notes = notes:gsub("<ol>(.-)</ol>", "\n%1\n")
-	notes = notes:gsub("<blockquote>%s*(.-)%s*</blockquote>", "\n#quote[%1]\n")
-	notes = notes:gsub('<pre class="math">(.-)</pre>', "\n%1\n")
-	notes = notes:gsub("<pre>(.-)</pre>", "\n```\n%1\n```\n")
-	notes = notes:gsub("<br/>", "\n\n")
-	notes = notes:gsub("<br>", "\n\n")
-	notes = notes:gsub("<p>(.-)</p>", "%1\n\n")
-	notes = notes:gsub(' class="highlight" data%-annotation=".-"(.-)', "")
-	notes = notes:gsub("<div .->", "")
-	notes = notes:gsub("</div>", "")
-	notes = notes:gsub("<span>", "")
-	notes = notes:gsub("</span>", "")
-	notes = notes:gsub("\n\n\n", "\n\n")
-	return notes .. "\n"
+	notes = notes:gsub('<span class="citation" data%-citation=".-items%%2F(.-)%%.-">', '@%1')
+	notes = notes:gsub('<li>%s*(.-)%s*</li>', '\n  - %1')
+	notes = notes:gsub('<ul>(.-)</ul>', '\n%1\n')
+	notes = notes:gsub('<ol>(.-)</ol>', '\n%1\n')
+	notes = notes:gsub('<blockquote>%s*(.-)%s*</blockquote>', '\n#quote[%1]\n')
+	notes = notes:gsub('<pre class="math">(.-)</pre>', '\n%1\n')
+	notes = notes:gsub('<pre>(.-)</pre>', '\n```\n%1\n```\n')
+	notes = notes:gsub('<br/>', '\n\n')
+	notes = notes:gsub('<br>', '\n\n')
+	notes = notes:gsub('<p>(.-)</p>', '%1\n\n')
+	notes = notes:gsub(' class="highlight" data%-annotation=".-"(.-)', '')
+	notes = notes:gsub('<div .->', '')
+	notes = notes:gsub('</div>', '')
+	notes = notes:gsub('<span>', '')
+	notes = notes:gsub('</span>', '')
+	notes = notes:gsub('\n\n\n', '\n\n')
+	return notes .. '\n'
 end
 
 -- Return user notes from a reference.
@@ -1340,25 +1343,25 @@ function M.get_notes(key)
 		return
 	end
 
-	local query = "SELECT parentItemID, note FROM itemNotes WHERE parentItemID = " .. tostring(key_id)
+	local query = 'SELECT parentItemID, note FROM itemNotes WHERE parentItemID = ' .. tostring(key_id)
 	local sql_data = get_sql_data(query)
 	if not sql_data then
 		return
 	end
 
-	local notes = ""
+	local notes = ''
 	for _, v in pairs(sql_data) do
 		notes = notes .. v.note
 	end
-	if notes == "" then
+	if notes == '' then
 		return nil
 	end
 
 	local lang = get_ft_lang()
 	notes = sanitize(notes)
-	if lang == "typst" then
+	if lang == 'typst' then
 		notes = notes_to_typ(notes)
-	elseif lang == "latex" then
+	elseif lang == 'latex' then
 		notes = notes_to_tex(notes)
 	else
 		notes = notes_to_md(notes)
@@ -1388,18 +1391,18 @@ function M.info()
 	end
 
 	local r = {
-		["attach_dir"] = config.attach_dir,
-		["banned words"] = table.concat(banned_words, " "),
-		["citation template"] = cite_template,
-		["docs"] = docs,
-		["excluded fields"] = table.concat(exclude_fields, ", "),
-		["n refs"] = n,
-		["tmpdir"] = config.tmpdir,
-		["types"] = ntypes,
-		["zotero.sqlite"] = config.zotero_sqlite_path,
+		['attach_dir'] = config.attach_dir,
+		['banned words'] = table.concat(banned_words, ' '),
+		['citation template'] = cite_template,
+		['docs'] = docs,
+		['excluded fields'] = table.concat(exclude_fields, ', '),
+		['n refs'] = n,
+		['tmpdir'] = config.tmpdir,
+		['types'] = ntypes,
+		['zotero.sqlite'] = config.zotero_sqlite_path,
 	}
 	if long.size > 0 then
-		r["longest abstract"] = long
+		r['longest abstract'] = long
 	end
 	return r
 end
@@ -1495,19 +1498,19 @@ function M.init()
 	-- Template for citation keys
 	cite_template = config.citation_template
 	if not cite_template then
-		cite_template = "{Authors}-{Year}"
+		cite_template = '{Authors}-{Year}'
 	end
 
 	-- Title words to be ignored
 	if config.banned_words then
-		banned_words = vim.split(config.banned_words, " ")
+		banned_words = vim.split(config.banned_words, ' ')
 	else
-		banned_words = { "a", "an", "the", "some", "from", "on", "in", "to", "of", "do", "with" }
+		banned_words = { 'a', 'an', 'the', 'some', 'from', 'on', 'in', 'to', 'of', 'do', 'with' }
 	end
 
 	-- Path to zotero.sqlite
 	if config.zotero_sqlite_path then
-		if not vim.uv.fs_access(config.zotero_sqlite_path, "r") then
+		if not vim.uv.fs_access(config.zotero_sqlite_path, 'r') then
 			local msg = 'Please, check if the config option `zotero_sqlite_path` is set correctly: "'
 				.. config.zotero_sqlite_path
 				.. '" not found.'
@@ -1518,9 +1521,9 @@ function M.init()
 
 	-- Path to attachments directory
 	if config.attach_dir and not is_directory(config.attach_dir) then
-		local msg = "Please, fix the value `attach_dir` in your config. The directory "
+		local msg = 'Please, fix the value `attach_dir` in your config. The directory '
 			.. config.attach_dir
-			.. " is not writable."
+			.. ' is not writable.'
 		zwarn(msg)
 		return false
 	end
@@ -1539,21 +1542,21 @@ function M.init()
 
 	-- Temporary directory
 	if not config.tmpdir then
-		if os.getenv("XDG_CACHE_HOME") then
-			config.tmpdir = os.getenv("XDG_CACHE_HOME") .. "/zotcite"
-		elseif os.getenv("APPDATA") then
-			config.tmpdir = os.getenv("APPDATA") .. "/zotcite"
-		elseif is_directory(expand_tilde("~/.cache")) then
-			config.tmpdir = expand_tilde("~/.cache/zotcite")
-		elseif is_directory(expand_tilde("~/Library/Caches")) then
-			config.tmpdir = expand_tilde("~/Library/Caches/zotcite")
+		if os.getenv('XDG_CACHE_HOME') then
+			config.tmpdir = os.getenv('XDG_CACHE_HOME') .. '/zotcite'
+		elseif os.getenv('APPDATA') then
+			config.tmpdir = os.getenv('APPDATA') .. '/zotcite'
+		elseif is_directory(expand_tilde('~/.cache')) then
+			config.tmpdir = expand_tilde('~/.cache/zotcite')
+		elseif is_directory(expand_tilde('~/Library/Caches')) then
+			config.tmpdir = expand_tilde('~/Library/Caches/zotcite')
 		else
-			config.tmpdir = "/tmp/.zotcite"
+			config.tmpdir = require('utils.platform').tmp_path('.zotcite')
 		end
 	end
 
 	if not is_directory(config.tmpdir) then
-		if vim.fn.mkdir(config.tmpdir, "p", "0o700") == 0 then
+		if vim.fn.mkdir(config.tmpdir, 'p', '0o700') == 0 then
 			zwarn("Error creating directory '" .. config.tmpdir .. "'")
 			return false
 		end
@@ -1571,7 +1574,7 @@ function M.init()
 	if not zexcl then
 		exclude_fields = {}
 	else
-		exclude_fields = str_split(zexcl, " ")
+		exclude_fields = str_split(zexcl, ' ')
 	end
 
 	load_zotero_data()

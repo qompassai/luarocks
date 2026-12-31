@@ -1,7 +1,6 @@
 -- /qompassai/Diver/lua/ai/media/init.lua
--- Qompass AI Media Generation Entry Point (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
--- ----------------------------------------
+-- Qompass AI Diver Media Generation Entry Point (Tiger Style)
+---@module 'ai.media'
 -- HONESTY CONTRACT. Every backend in this module is probed at runtime,
 -- never assumed. A backend is offered to the user only when its detect()
 -- finds the real tool, model, or credential it needs:
@@ -28,14 +27,14 @@ local M = {}
 local did_setup = false
 
 function M.setup()
-    if did_setup then
-        return
-    end
-    did_setup = true
-    registry.register('tts-local', require('ai.media.tts_local').backend)
-    registry.register('image-openai', require('ai.media.image_provider').backend)
-    registry.register('video-probe', require('ai.media.video_probe').backend)
-    require('ai.media.commands').setup()
+	if did_setup then
+		return
+	end
+	did_setup = true
+	registry.register('tts-local', require('ai.media.tts_local').backend)
+	registry.register('image-openai', require('ai.media.image_provider').backend)
+	registry.register('video-probe', require('ai.media.video_probe').backend)
+	require('ai.media.commands').setup()
 end
 
 return M

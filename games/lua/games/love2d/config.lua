@@ -1,20 +1,6 @@
--- #################################################################
 -- /qompassai/Diver/lua/games/love2d/config.lua
--- Qompass AI LÖVE2D Platform Config
--- SPDX-License-Identifier: Apache-2.0
--- Copyright (c) 2026 Qompass AI
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at:
---   http://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
--- #################################################################
+-- Qompass AI Diver LÖVE2D Platform Config
+---@module 'games.love2d.config'
 -- Central knobs for the LÖVE2D platform core: pinned engine version,
 -- managed-install locations, packager size caps, and user-owned hooks
 -- (itch.io Butler). No credentials live here -- Butler needs the user's
@@ -38,27 +24,26 @@
 ---@field binary string butler executable name on PATH
 ---@field default_channel string itch channel used when none is given
 
----@type Love2dConfig
 local M = {}
 
 M.binaries = {
-    'love',
+	'love',
 }
 
 M.download_timeout_ms = 120000
 
 M.env_names = {
-    'LOVE_BIN',
-    'NVIM_LOVE_BIN',
+	'LOVE_BIN',
+	'NVIM_LOVE_BIN',
 }
 
 M.group_order = {
-    'Run',
-    'Develop',
-    'Package',
-    'Release',
-    'Library',
-    'Setup',
+	'Run',
+	'Develop',
+	'Package',
+	'Release',
+	'Library',
+	'Setup',
 }
 
 -- Pinned engine release. Bumped deliberately by editing versions.lua's
@@ -87,8 +72,11 @@ M.apidefs_dir = vim.fn.fnamemodify(here, ':h') .. '/apidefs'
 -- the itch user/API key are the operator's own `butler login` session and
 -- are never stored here.
 M.butler = {
-    binary = 'butler',
-    default_channel = 'linux',
+	binary = 'butler',
+	default_channel = 'linux',
 }
 
-return M
+---@type Love2dConfig
+local config = M
+
+return config

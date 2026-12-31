@@ -1,0 +1,9 @@
+-- /qompassai/Diver/lua/types/core/autocmds.lua
+-- Qompass AI Diver Autocommand Types Config
+---@module 'types.core.autocmds'
+---@meta
+---@class                   Autocmds
+---@field go_autocmds?                        fun()
+---@field md_autocmds?                        fun()
+---@field nix_autocmds?                       fun(opts?: table)
+---@field vim_nix_config?                     fun()

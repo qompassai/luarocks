@@ -1,20 +1,5 @@
--- #################################################################
 -- /qompassai/Diver/lua/games/voidsprite/init.lua
--- Qompass AI Voidsprite Native Tooling
--- SPDX-License-Identifier: Apache-2.0
--- Copyright (c) 2026 Qompass AI
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at:
---   http://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
--- #################################################################
+-- Qompass AI Diver Voidsprite Native Tooling
 --- Native voidsprite tooling: launch the editor against the current sprite
 --- file and bridge PNG sprite sheets into TIC-80 carts -- no plugin.
 ---
@@ -40,8 +25,8 @@ M.util = util
 
 ---@param opts games.voidsprite.Options?
 function M.setup(opts)
-    util.configure(opts)
-    commands.setup()
+	util.configure(opts)
+	commands.setup()
 end
 M.run_action_by_id = actions.run_action_by_id
 

@@ -1,15 +1,15 @@
 # diver-dev
 
-Diver developer tooling: dev.* BSP servers, SCIP indexers, browser (BiDi/CDP), apps, Salesforce suite, git/jj/cargo runners.
+Diver dev.* BSP servers, SCIP indexers (incl. per-language leaves mapped in place), browser (BiDi/CDP), apps, docs, git/jj/cargo runners.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`ai.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
-- Modules: 98
-- Lines: 29055
+- Modules: 101
+- Lines: 23830
 - Depends on: diver-utils, diver-ai
 
 ## Install
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd dev
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-dev-0.1.0-1.rockspec
+    make diver-dev-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -28,7 +28,20 @@ bootstrap snippet.
 
 ## Modules
 
-- `ai.debugbridge.bsp`
+- `config.lang.c.scip`
+- `config.lang.csharp.scip`
+- `config.lang.dart.scip`
+- `config.lang.go.scip`
+- `config.lang.java.scip`
+- `config.lang.latex.scip`
+- `config.lang.lua.scip`
+- `config.lang.nix.scip`
+- `config.lang.php.scip`
+- `config.lang.python.scip`
+- `config.lang.ruby.scip`
+- `config.lang.rust.scip`
+- `config.lang.ts.scip`
+- `config.lang.zig.scip`
 - `dev`
 - `dev.ansible`
 - `dev.apps`
@@ -51,6 +64,7 @@ bootstrap snippet.
 - `dev.apps.catalog`
 - `dev.apps.commands`
 - `dev.audio`
+- `dev.book`
 - `dev.bootdev`
 - `dev.browser`
 - `dev.browser.bidi`
@@ -76,20 +90,17 @@ bootstrap snippet.
 - `dev.bsp.commands`
 - `dev.bsp.servers`
 - `dev.bsp.servers.bazel`
-- `dev.bsp.servers.bloop`
-- `dev.bsp.servers.cargo`
-- `dev.bsp.servers.gradle`
-- `dev.bsp.servers.mill`
 - `dev.bsp.servers.pants`
-- `dev.bsp.servers.sbt`
-- `dev.bsp.servers.scalacli`
-- `dev.bsp.servers.swift`
 - `dev.bsp.servers.util`
 - `dev.cargo`
-- `dev.cargo.init`
+- `dev.cmake`
+- `dev.crates`
 - `dev.docs`
+- `dev.docs.bin.lua_introspect`
+- `dev.docs.header`
 - `dev.git`
 - `dev.jj`
+- `dev.neotest`
 - `dev.refactor`
 - `dev.refactor.core`
 - `dev.refactor.debug`
@@ -107,24 +118,16 @@ bootstrap snippet.
 - `dev.scip.state`
 - `dev.scip.ui`
 - `dev.scip.utils`
-- `dev.sf`
-- `dev.sf.agent`
-- `dev.sf.analyzer`
-- `dev.sf.apex`
-- `dev.sf.core`
-- `dev.sf.data`
-- `dev.sf.org`
-- `dev.sf.project`
-- `dev.sf.secreview`
-- `dev.sf.tasks`
-- `dev.sf.trailhead`
 - `dev.test`
+- `dev.test_one`
 - `dev.vulkan`
 - `dev.vulkan.compile`
 - `dev.vulkan.init`
 - `dev.vulkan.lsp`
+- `dev.vulkan.preview`
 - `dev.vulkan.prompts`
 - `dev.vulkan.sdk`
+- `dev.vulkan.spirv`
 - `dev.vulkan.toolchain`
 
 ## Hosting note
@@ -136,7 +139,4 @@ reach it lazily inside `setup()`.
 
 ## Tests
 
-`tests/bsp/bsp_registry.lua` with fixtures under `tests/fixtures/bsp/`
-passes in bare Neovim against the installed tree. Not shipped: the
-config's dev/cargo and dev_apps suites — full-config tests by their own
-headers (they assert the config's lazy `:Cargo*` command stubs).
+`tests/research/research_docs_make_header.lua` now ships here: it covers `dev.docs.header`, the module the config's `research.docs` became in the consolidation. Other shipped tests as in 0.1.0.

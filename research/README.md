@@ -1,16 +1,16 @@
 # diver-research
 
-Diver research workflow: research.* journal registry, ORCID, OpenAlex, Web of Science, Zenodo, deadlines, watchlist, templates, Zotero.
+Diver research.* journal registry, ORCID, OpenAlex, Web of Science, Zenodo, deadlines, watchlist, templates, Zotero.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`research.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
-- Modules: 25
-- Lines: 13573
-- Depends on: diver-utils
+- Modules: 27
+- Lines: 18659
+- Depends on: diver-utils, diver-security
 
 ## Install
 
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd research
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-research-0.1.0-1.rockspec
+    make diver-research-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -45,6 +45,7 @@ bootstrap snippet.
 - `research.openalex`
 - `research.orcid`
 - `research.pdf`
+- `research.picker`
 - `research.research`
 - `research.review`
 - `research.submission`
@@ -53,6 +54,7 @@ bootstrap snippet.
 - `research.wos`
 - `research.zenodo`
 - `research.zotero`
+- `research.zotero_api`
 
 ## Tests
 

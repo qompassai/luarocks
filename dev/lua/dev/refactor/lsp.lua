@@ -1,10 +1,9 @@
--- #################################################################
--- /qompassai/Diver/lua/refactor/lsp.lua
+-- /qompassai/Diver/lua/dev/refactor/lsp.lua
+-- Qompass AI Diver Dev Refactor Lsp
 -- Native LSP-backed semantic refactors for Neovim 0.13+
--- SPDX-License-Identifier: Apache-2.0
--- #################################################################
+---@module 'dev.refactor.lsp'
 
-local core = require("dev.refactor.core")
+local core = require('dev.refactor.core')
 
 local M = {}
 
@@ -12,32 +11,32 @@ local CLIENT_COUNT_MAX = 32
 
 local specs = {
 	extract = {
-		only = { "refactor.extract" },
+		only = { 'refactor.extract' },
 	},
 	extract_func = {
-		only = { "refactor.extract" },
-		title = { "function", "method", "procedure" },
+		only = { 'refactor.extract' },
+		title = { 'function', 'method', 'procedure' },
 	},
 	extract_var = {
-		only = { "refactor.extract" },
-		title = { "constant", "local", "variable" },
+		only = { 'refactor.extract' },
+		title = { 'constant', 'local', 'variable' },
 	},
 	inline = {
-		only = { "refactor.inline" },
+		only = { 'refactor.inline' },
 	},
 	inline_func = {
-		only = { "refactor.inline" },
-		title = { "function", "method", "procedure" },
+		only = { 'refactor.inline' },
+		title = { 'function', 'method', 'procedure' },
 	},
 	inline_var = {
-		only = { "refactor.inline" },
-		title = { "constant", "local", "variable" },
+		only = { 'refactor.inline' },
+		title = { 'constant', 'local', 'variable' },
 	},
 	refactor = {
-		only = { "refactor" },
+		only = { 'refactor' },
 	},
 	rewrite = {
-		only = { "refactor.rewrite" },
+		only = { 'refactor.rewrite' },
 	},
 }
 
@@ -48,14 +47,14 @@ local function has_code_action_client(bufnr)
 
 	if #clients > CLIENT_COUNT_MAX then
 		core.notify(
-			("refusing to inspect %d LSP clients; maximum is %d"):format(#clients, CLIENT_COUNT_MAX),
+			('refusing to inspect %d LSP clients; maximum is %d'):format(#clients, CLIENT_COUNT_MAX),
 			vim.log.levels.ERROR
 		)
 		return false
 	end
 
 	for _, client in ipairs(clients) do
-		if client:supports_method("textDocument/codeAction", bufnr) then
+		if client:supports_method('textDocument/codeAction', bufnr) then
 			return true
 		end
 	end
@@ -71,7 +70,7 @@ local function make_filter(hints)
 	end
 
 	return function(action, _)
-		local title = (action.title or ""):lower()
+		local title = (action.title or ''):lower()
 
 		for _, hint in ipairs(hints) do
 			if title:find(hint, 1, true) then
@@ -99,7 +98,7 @@ function M.rename(opts)
 	-- SCIP pre-flight: warn when the whole-project index is fresher than
 	-- LSP's open-buffer view, so a rename does not silently miss files.
 	-- Advisory only; the rename always proceeds.
-	local ok_scip, scip = pcall(require, "dev.refactor.scip")
+	local ok_scip, scip = pcall(require, 'dev.refactor.scip')
 
 	if ok_scip then
 		scip.confirm(scip.preflight(bufnr))
@@ -118,13 +117,13 @@ function M.run(name, opts)
 
 	local spec = specs[name]
 	if not spec then
-		core.notify(("unknown refactor action: %s"):format(name), vim.log.levels.ERROR)
+		core.notify(('unknown refactor action: %s'):format(name), vim.log.levels.ERROR)
 		return
 	end
 
 	local bufnr = core.bufnr(opts.bufnr)
 	if not has_code_action_client(bufnr) then
-		core.notify("no attached LSP client supports textDocument/codeAction", vim.log.levels.WARN)
+		core.notify('no attached LSP client supports textDocument/codeAction', vim.log.levels.WARN)
 		return
 	end
 

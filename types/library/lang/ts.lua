@@ -1,0 +1,11 @@
+-- /qompassai/Diver/lua/types/lang/ts.lua
+-- Qompass AI Diver Typescript (TS) Types
+---@module 'types.lang.ts'
+---@meta
+---@class                    typescript.Config
+---@field ts_cfg?                                          fun(opts?: table): typescript.Config
+---@field ts_formatter?                                    fun(opts?: table): table[]
+---@field ts_keymaps                                       fun(opts?: table): table
+---@field ts_linter?                                       fun(opts?: table): table
+---@field ts_project_commands?                             fun()
+---@field ts_root_dir?                                     fun(fname: string): string

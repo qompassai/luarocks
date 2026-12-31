@@ -1,12 +1,11 @@
--- #################################################################
--- /qompassai/Diver/lua/refactor/init.lua
+-- /qompassai/Diver/lua/dev/refactor/init.lua
+-- Qompass AI Diver Dev Refactor
+---@module 'dev.refactor'
 -- Native Neovim 0.13+ refactor facade
--- SPDX-License-Identifier: Apache-2.0
--- #################################################################
 
-local core = require("dev.refactor.core")
-local debug = require("dev.refactor.debug")
-local lsp = require("dev.refactor.lsp")
+local core = require('dev.refactor.core')
+local debug = require('dev.refactor.debug')
+local lsp = require('dev.refactor.lsp')
 
 local M = {}
 
@@ -17,16 +16,16 @@ local configured = false
 ---@field debug? refactor.DebugConfig
 
 local function create_commands()
-	vim.api.nvim_create_user_command("Refactor", function(args)
+	vim.api.nvim_create_user_command('Refactor', function(args)
 		local name = args.fargs[1]
 		local ranged = args.range > 0
 		local range = nil
 
 		if ranged then
-			local last = vim.api.nvim_buf_get_lines(0, args.line2 - 1, args.line2, true)[1] or ""
+			local last = vim.api.nvim_buf_get_lines(0, args.line2 - 1, args.line2, true)[1] or ''
 			range = {
 				start = { args.line1, 0 },
-				["end"] = { args.line2, #last },
+				['end'] = { args.line2, #last },
 			}
 		end
 
@@ -39,48 +38,48 @@ local function create_commands()
 		bang = true,
 		complete = function()
 			return {
-				"extract",
-				"extract_func",
-				"extract_var",
-				"inline",
-				"inline_func",
-				"inline_var",
-				"refactor",
-				"rewrite",
+				'extract',
+				'extract_func',
+				'extract_var',
+				'inline',
+				'inline_func',
+				'inline_var',
+				'refactor',
+				'rewrite',
 			}
 		end,
-		desc = "Native LSP refactor",
+		desc = 'Native LSP refactor',
 		force = true,
 		nargs = 1,
 		range = true,
 	})
 
-	vim.api.nvim_create_user_command("RefactorDebug", function(args)
+	vim.api.nvim_create_user_command('RefactorDebug', function(args)
 		local name = args.fargs[1]
 		local ranged = args.range > 0
 		local range = ranged and core.line_range(0, args.line1, args.line2) or nil
 
-		if name == "print_loc" then
+		if name == 'print_loc' then
 			debug.print_loc({ range = range })
-		elseif name == "print_exp" then
+		elseif name == 'print_exp' then
 			debug.print_exp({ range = range })
-		elseif name == "print_var" then
+		elseif name == 'print_var' then
 			debug.print_var({ range = range })
-		elseif name == "cleanup" then
+		elseif name == 'cleanup' then
 			debug.cleanup({ range = range })
 		else
-			core.notify(("unknown debug action: %s"):format(name), vim.log.levels.ERROR)
+			core.notify(('unknown debug action: %s'):format(name), vim.log.levels.ERROR)
 		end
 	end, {
 		complete = function()
 			return {
-				"print_loc",
-				"print_exp",
-				"print_var",
-				"cleanup",
+				'print_loc',
+				'print_exp',
+				'print_var',
+				'cleanup',
 			}
 		end,
-		desc = "Native print-debug action",
+		desc = 'Native print-debug action',
 		force = true,
 		nargs = 1,
 		range = true,
@@ -114,40 +113,40 @@ end
 
 function M.code_action()
 	ensure_setup()
-	refactor("refactor", false, false)
+	refactor('refactor', false, false)
 end
 
 ---@param opts? {visual?: boolean}
 function M.extract(opts)
 	ensure_setup()
-	refactor("extract", opts and opts.visual, false)
+	refactor('extract', opts and opts.visual, false)
 end
 
 ---@param opts? {visual?: boolean}
 function M.extract_func(opts)
 	ensure_setup()
-	refactor("extract_func", opts and opts.visual, true)
+	refactor('extract_func', opts and opts.visual, true)
 end
 
 ---@param opts? {visual?: boolean}
 function M.extract_var(opts)
 	ensure_setup()
-	refactor("extract_var", opts and opts.visual, true)
+	refactor('extract_var', opts and opts.visual, true)
 end
 
 function M.inline()
 	ensure_setup()
-	refactor("inline", false, false)
+	refactor('inline', false, false)
 end
 
 function M.inline_func()
 	ensure_setup()
-	refactor("inline_func", false, true)
+	refactor('inline_func', false, true)
 end
 
 function M.inline_var()
 	ensure_setup()
-	refactor("inline_var", false, true)
+	refactor('inline_var', false, true)
 end
 
 ---@param opts? refactor.DebugOpts
@@ -175,7 +174,7 @@ end
 
 function M.rewrite()
 	ensure_setup()
-	refactor("rewrite", false, false)
+	refactor('rewrite', false, false)
 end
 
 ---@param opts? refactor.Config
@@ -184,7 +183,7 @@ function M.setup(opts)
 	core.require_nvim_013()
 
 	opts = opts or {}
-	vim.validate("opts", opts, "table")
+	vim.validate('opts', opts, 'table')
 
 	debug.setup(opts.debug)
 

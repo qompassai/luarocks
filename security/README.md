@@ -1,16 +1,16 @@
 # diver-security
 
-Diver security toolkit: security.* RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass integration, Ghidra bridge, PQC tokens.
+Diver security.* RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass integration, Ghidra bridge, PQC tokens.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`security.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
-- Modules: 39
-- Lines: 12350
-- Depends on: diver-utils, diver-config
+- Modules: 32
+- Lines: 10684
+- Depends on: diver-utils
 
 ## Install
 
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd security
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-security-0.1.0-1.rockspec
+    make diver-security-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -39,14 +39,6 @@ bootstrap snippet.
 - `security.blue.gpg`
 - `security.blue.sops`
 - `security.blue.ssh`
-- `security.bounty`
-- `security.bounty.dashboard`
-- `security.bounty.gates`
-- `security.bounty.profiles`
-- `security.bounty.recon`
-- `security.bounty.report`
-- `security.bounty.scope`
-- `security.bounty.submit`
 - `security.commands`
 - `security.container`
 - `security.ghidra`
@@ -58,6 +50,7 @@ bootstrap snippet.
 - `security.patterns`
 - `security.pqc`
 - `security.prng`
+- `security.rce`
 - `security.red`
 - `security.red.red`
 - `security.red.shark`

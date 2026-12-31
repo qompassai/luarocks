@@ -9,7 +9,7 @@
 [diver](https://github.com/qompassai/diver) is a large Neovim configuration
 whose Lua is organized as library-grade subsystems. This repo packages every
 part of that config that can honestly stand alone as a **Lua rock** — grouped
-logically into ten rocks, not dozens. Module names are preserved exactly
+logically into twelve rocks, not dozens. Module names are preserved exactly
 (`utils.*`, `research.*`, `security.*`, …) and the shipped `.lua` files are
 byte-identical to the config sources, with two flagged exceptions (see
 [Deviations](#deviations-from-the-config-sources)).
@@ -23,16 +23,18 @@ Install in the order listed — each rock only depends on rocks above it.
 
 | # | Rock (package) | Purpose | Modules | Lines | Depends on |
 |---|---|---|---|---|---|
-| 1 | `utils` (`diver-utils`) | Foundations: `utils.*` shared helpers, `tools.*`, plus the shared primitives `security.rce` (safe-exec), `research.docs` (header builder), `config.core.parser` | 24 | 8,323 | — |
-| 2 | `config` (`diver-config`) | Config library: `config.ui.*` (icons, image, themes, virtual text) and `config.data.*` (database adapters) | 31 | 30,845 | — |
-| 3 | `dap` (`diver-dap`) | Debug-adapter suite: `dap.*` session engine, ~50 adapters, store, lifecycle, Moonwalk/phlow integrations | 69 | 51,494 | — |
-| 4 | `games` (`diver-games`) | Game-engine tooling: `games.*` for Aseprite, Blender, Godot, LÖVE, Redot, TIC-80, Unity, Unreal, Voidsprite + shared character kit | 78 | 27,524 | — |
-| 5 | `lintfmt` (`diver-lintfmt`) | Tool catalogs: `formatters.*` (138 adapters + engine) and `linters.*` (185 adapters + engine), one adapter per file | 323 | 64,913 | diver-utils |
-| 6 | `research` (`diver-research`) | Research workflow: `research.*` journals, ORCID, OpenAlex, Web of Science, Zenodo, deadlines, watchlist, templates, Zotero | 25 | 13,573 | diver-utils |
-| 7 | `security` (`diver-security`) | Security toolkit: `security.*` RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass, Ghidra bridge, PQC | 39 | 12,350 | diver-utils, diver-config |
-| 8 | `comms` (`diver-comms`) | Mail tooling: `comms.*` aerc/neomutt clients, mail + MIME helpers | 6 | 2,652 | diver-utils |
-| 9 | `ai` (`diver-ai`) | AI suite: `ai.*` harness, MCP, ACP, A2A, herd, rose integration, media, recon; `salesforce.mcp` | 152 | 41,407 | diver-utils, diver-security, diver-dap |
-| 10 | `dev` (`diver-dev`) | Developer tooling: `dev.*` BSP servers, SCIP indexers, browser (BiDi), apps, Salesforce suite, git/jj/cargo | 98 | 29,055 | diver-utils, diver-ai |
+| 1 | `utils` (`diver-utils` 0.2.0-1) | Foundations: `utils.*` shared helpers, `tools.*`, `perf.*` | 36 | 11206 | — |
+| 2 | `config` (`diver-config` 0.2.0-1) | Config library: `config.ui.*` (icons, float, render, themes) and `config.data.*` (database adapters) | 34 | 32952 | diver-utils |
+| 3 | `dap` (`diver-dap` 0.2.0-1) | Debug-adapter suite: `dap.*` session engine, adapters, store, lifecycle, Moonwalk/phlow integrations | 34 | 19578 | — |
+| 4 | `games` (`diver-games` 0.2.0-1) | Game-engine tooling: `games.*` for Aseprite, Blender, Godot, LÖVE, Redot, TIC-80, Unity, Unreal, Voidsprite + shared character kit | 84 | 27025 | — |
+| 5 | `lintfmt` (`diver-lintfmt` 0.2.0-1) | Tool catalogs: `formatters.*` and `linters.*` engines plus a generated adapter index over `config/lang` data, one adapter per file | 323 | 63205 | diver-utils |
+| 6 | `research` (`diver-research` 0.2.0-1) | Research workflow: `research.*` journals, ORCID, OpenAlex, Web of Science, Zenodo, deadlines, watchlist, templates, Zotero | 27 | 18659 | diver-utils, diver-security |
+| 7 | `security` (`diver-security` 0.2.0-1) | Security toolkit: `security.*` RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass, Ghidra bridge, PQC | 32 | 10684 | diver-utils |
+| 8 | `comms` (`diver-comms` 0.2.0-1) | Mail tooling: `comms.*` aerc/neomutt clients, mail + MIME helpers | 7 | 3164 | diver-utils, diver-security |
+| 9 | `ai` (`diver-ai` 0.2.0-1) | AI suite: `ai.*` harness, MCP, ACP, A2A, herd, rose integration, media, recon | 160 | 46105 | diver-utils, diver-security, diver-dap |
+| 10 | `dev` (`diver-dev` 0.2.0-1) | Developer tooling: `dev.*` BSP servers, SCIP indexers (incl. per-language leaves mapped in place), browser (BiDi/CDP), apps, docs, git/jj/cargo runners | 101 | 23830 | diver-utils, diver-ai |
+| 11 | `project` (`diver-project` 0.1.0-1) | Project tooling: `project.phorge.*` catalogue, manifest, panel, wizard and handoff | 15 | 7312 | diver-research, diver-security |
+| 12 | `launcher` (`diver-launcher` 0.1.0-1) | Application launcher: `launcher.*` JSON registry, fuzzy menu, platform-aware argv launch | 3 | 945 | diver-config, diver-utils |
 
 Three modules live in `diver-utils` rather than their namesake rock because
 several rocks share them and the dependency graph must stay acyclic:
@@ -50,10 +52,10 @@ this repo, install each rock into a dedicated Lua 5.1 tree, in table order:
 ```sh
 git clone https://github.com/qompassai/luarocks.git
 cd luarocks
-for rock in utils config dap games lintfmt research security comms ai dev; do
+for rock in utils config dap games lintfmt research security comms ai dev project launcher; do
     (cd "$rock" && luarocks --lua-version=5.1 \
         --tree ~/.local/share/diver/luarocks \
-        make diver-"${rock}"-0.1.0-1.rockspec)
+        make diver-"${rock}"-*.rockspec)
 done
 ```
 
@@ -79,7 +81,7 @@ standalone (bare Neovim, `-u NONE`, only the rock tree on the path).
 
 ## What is not here, and why
 
-845 of the config's 945 `lua/` modules are rocked. The rest are not
+856 of the config's 1,236 `lua/` modules are rocked (0.2.0-1 set). The rest are not
 library code:
 
 | Excluded | Count | Reason |
@@ -96,12 +98,11 @@ the runtime path, not by `require`.
 
 ## Deviations from the config sources
 
-Every shipped `.lua` file is byte-identical to its config source except:
-
-1. `research/lua/research/openalex.lua` — the research-secret helper path
-   was a hardcoded absolute home-directory path; it is now
-   `vim.fn.expand('~/.local/bin/research-secret')`.
-2. `games/lua/games/tic80/init.lua` — a doc-comment example referenced an
+Every shipped `.lua` file is byte-identical to its config source at the
+0.2.0-1 regeneration — no deviations. (The two 0.1.0 deviations — a
+hardcoded home path in research/openalex.lua and a doc-comment path in
+games/tic80 — are cured in the config sources themselves: openalex now
+routes through `utils.platform.home_join`.)
    absolute home-directory path; it now reads `~/tic80/game.lua`.
 
 ## Verification

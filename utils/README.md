@@ -1,16 +1,16 @@
 # diver-utils
 
-Diver foundations: shared utility library (utils.*), tools.*, plus the shared primitives other diver rocks build on (security.rce safe-exec, research.docs header builder, config.core.parser).
+Diver foundations: shared utility library (utils.* incl. completion, options and the platform helper), tools.*, perf.*.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`config.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
-- Modules: 24
-- Lines: 8323
-- Depends on: (none)
+- Modules: 36
+- Lines: 11206
+- Depends on: coxpcall (external)
 
 ## Install
 
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd utils
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-utils-0.1.0-1.rockspec
+    make diver-utils-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -28,16 +28,24 @@ bootstrap snippet.
 
 ## Modules
 
-- `config.core.parser`
-- `research.docs`
-- `security.rce`
+- `perf`
+- `perf.autocmd_cost`
+- `perf.event_loop_lag`
 - `tools`
 - `tools.video`
 - `utils`
+- `utils.autopairs`
 - `utils.calendar`
-- `utils.codeactions`
+- `utils.completion`
+- `utils.completion.cache`
+- `utils.completion.context`
+- `utils.completion.limits`
+- `utils.completion.matcher`
+- `utils.completion.sources.lsp`
 - `utils.ddx`
 - `utils.encoder`
+- `utils.gated_commands`
+- `utils.git`
 - `utils.hledger`
 - `utils.json`
 - `utils.notify`
@@ -46,18 +54,17 @@ bootstrap snippet.
 - `utils.options.global`
 - `utils.options.globals`
 - `utils.options.window`
+- `utils.outline`
+- `utils.platform`
 - `utils.rpc`
 - `utils.shell`
 - `utils.snippets`
 - `utils.sync`
+- `utils.table_toggle`
 - `utils.tmux`
 - `utils.toolmgr`
+- `utils.yankring`
 
 ## Tests
 
-`tests/lua/research_docs_make_header.lua` covers `research.docs` (hosted
-in this rock). Plain-Lua harness (vim stub): run from the rock root with
-`lua5.1 tests/lua/research_docs_make_header.lua`. Gate result: 22/22.
-(The file sits under `tests/lua/` because its root locator requires that
-layout.) The config's other utils suites (tmux, sync, notify) are
-full-config tests by their own headers and are not shipped.
+`tests/busted/unit/utils_platform_spec.lua` (the platform helper) and `tests/busted/unit/table_toggle_spec.lua` run under busted with the group's `.busted` + `tests/busted/helpers/`. The 0.1.0 plain test for `research.docs` is retired: that module moved to `dev.docs.header` in the config and its test now ships with diver-dev.

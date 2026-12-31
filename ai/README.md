@@ -1,15 +1,15 @@
 # diver-ai
 
-Diver AI suite: ai.* harness (registry/supervisor/policy), MCP, ACP, A2A, herd, rose integration, media, recon, plus salesforce.mcp.
+Diver AI suite: ai.* harness (registry/supervisor/policy), MCP, ACP, A2A, herd, rose integration, media, recon.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`ai.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
-- Modules: 152
-- Lines: 41407
+- Modules: 160
+- Lines: 46105
 - Depends on: diver-utils, diver-security, diver-dap
 
 ## Install
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd ai
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-ai-0.1.0-1.rockspec
+    make diver-ai-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -41,6 +41,7 @@ bootstrap snippet.
 - `ai.a2a.ui`
 - `ai.acp`
 - `ai.acp.commands`
+- `ai.acp.context`
 - `ai.acp.health`
 - `ai.acp.permissions`
 - `ai.acp.protocol`
@@ -49,7 +50,9 @@ bootstrap snippet.
 - `ai.acp.session`
 - `ai.acp.store`
 - `ai.acp.ui`
+- `ai.agents`
 - `ai.agx`
+- `ai.attention`
 - `ai.builder`
 - `ai.builder.commands`
 - `ai.builder.menu`
@@ -58,7 +61,6 @@ bootstrap snippet.
 - `ai.builder.writer`
 - `ai.bulk`
 - `ai.cache.tiered`
-- `ai.context`
 - `ai.dataaccess`
 - `ai.dataaccess.api`
 - `ai.dataaccess.commands`
@@ -72,6 +74,7 @@ bootstrap snippet.
 - `ai.dataaccess.ui`
 - `ai.debugbridge`
 - `ai.debugbridge.api`
+- `ai.debugbridge.bsp`
 - `ai.debugbridge.commands`
 - `ai.debugbridge.log`
 - `ai.debugbridge.scanbreak`
@@ -86,11 +89,15 @@ bootstrap snippet.
 - `ai.harness.adapters.phlow`
 - `ai.harness.adapters.rose`
 - `ai.harness.approval`
+- `ai.harness.arithmetic`
 - `ai.harness.budget`
+- `ai.harness.commands`
+- `ai.harness.compaction`
 - `ai.harness.context`
 - `ai.harness.events`
 - `ai.harness.health`
 - `ai.harness.policy`
+- `ai.harness.policy_example`
 - `ai.harness.registry`
 - `ai.harness.sandbox`
 - `ai.harness.store`
@@ -103,13 +110,13 @@ bootstrap snippet.
 - `ai.herd.catalog`
 - `ai.herd.commands`
 - `ai.herd.personas`
+- `ai.herd.remote_query`
 - `ai.herd.remotes`
 - `ai.herd.tmux`
 - `ai.herd.ui`
 - `ai.herd.watch`
 - `ai.huggingface`
 - `ai.huggingface.api`
-- `ai.inference.kv_policy`
 - `ai.inference.speculative`
 - `ai.mcp`
 - `ai.mcp.client`
@@ -124,7 +131,6 @@ bootstrap snippet.
 - `ai.mcp.server.protocol`
 - `ai.mcp.server.stdio`
 - `ai.mcp.server.tools`
-- `ai.mcp.skills`
 - `ai.mcp.tools`
 - `ai.mcp.ui`
 - `ai.mcp.webmcp`
@@ -138,6 +144,7 @@ bootstrap snippet.
 - `ai.model_request`
 - `ai.phlow`
 - `ai.phlow.client`
+- `ai.phlow.gui`
 - `ai.phlow.schemas`
 - `ai.phlow.transports`
 - `ai.recon`
@@ -145,17 +152,19 @@ bootstrap snippet.
 - `ai.recon.gate`
 - `ai.recon.parse`
 - `ai.recon.rocks`
+- `ai.recon.skills`
 - `ai.recon.tools`
 - `ai.retrieval.scip`
 - `ai.retrieval.two_stage`
 - `ai.rose`
 - `ai.rose.agent`
+- `ai.rose.backend`
 - `ai.rose.bridge`
 - `ai.rose.commands`
 - `ai.rose.config`
 - `ai.rose.flow`
 - `ai.rose.http`
-- `ai.rose.logger`
+- `ai.rose.kv_policy`
 - `ai.rose.mcp`
 - `ai.rose.model`
 - `ai.rose.ollama`
@@ -171,15 +180,14 @@ bootstrap snippet.
 - `ai.rose.servers`
 - `ai.rose.tools`
 - `ai.rose.ui`
-- `ai.rose.utils`
 - `ai.rose.validation`
 - `ai.sched`
 - `ai.webmcp.bridge`
+- `ai.webmcp.mcp_adapter`
 - `ai.websocket`
 - `ai.websocket.client`
 - `ai.websocket.frame`
 - `ai.websocket.server`
-- `salesforce.mcp`
 
 ## Hosting note
 

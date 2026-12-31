@@ -1,15 +1,15 @@
 # diver-lintfmt
 
-Diver tool catalogs: formatters.* (138 formatter adapters + engine) and linters.* (185 linter adapters + engine). One adapter per file.
+Diver lint/format suite: formatters.* and linters.* engines plus a generated adapter index over config/lang data. One adapter per file.
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`formatters.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
 - Modules: 323
-- Lines: 64913
+- Lines: 63205
 - Depends on: diver-utils
 
 ## Install
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd lintfmt
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-lintfmt-0.1.0-1.rockspec
+    make diver-lintfmt-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -33,8 +33,8 @@ bootstrap snippet.
 - `formatters.air`
 - `formatters.alejandra`
 - `formatters.autopep8`
+- `formatters.awkfmt`
 - `formatters.bean_format`
-- `formatters.bibtex-tidy`
 - `formatters.bibtex_tidy`
 - `formatters.bicep_format`
 - `formatters.biome`
@@ -94,6 +94,7 @@ bootstrap snippet.
 - `formatters.ktlint`
 - `formatters.kulala_fmt`
 - `formatters.latexindent`
+- `formatters.leptosfmt`
 - `formatters.mago_format`
 - `formatters.mbake`
 - `formatters.mdformat`
@@ -134,6 +135,7 @@ bootstrap snippet.
 - `formatters.rustfmt`
 - `formatters.scalafmt`
 - `formatters.schemat`
+- `formatters.shellcheck_braces`
 - `formatters.shellharden`
 - `formatters.shfmt`
 - `formatters.snakefmt`
@@ -167,7 +169,6 @@ bootstrap snippet.
 - `formatters.zig_fmt`
 - `formatters.zprint`
 - `linters`
-- `linters._salesforce-code-analyzer`
 - `linters._sandbox`
 - `linters.actionlint`
 - `linters.alex`
@@ -197,7 +198,6 @@ bootstrap snippet.
 - `linters.clippy`
 - `linters.clj-kondo`
 - `linters.cmake-lint`
-- `linters.code_analyzer`
 - `linters.codespell`
 - `linters.commitlint`
 - `linters.cookstyle`
@@ -220,6 +220,7 @@ bootstrap snippet.
 - `linters.dmypy`
 - `linters.docker_compose`
 - `linters.dotenv-linter`
+- `linters.dscanner`
 - `linters.dxc`
 - `linters.editorconfig-checker`
 - `linters.erb_lint`
@@ -255,8 +256,6 @@ bootstrap snippet.
 - `linters.ksh`
 - `linters.ktlint`
 - `linters.lacheck`
-- `linters.latex`
-- `linters.lightning-flow-scanner`
 - `linters.lint-openapi`
 - `linters.llvm-mc`
 - `linters.luac`
@@ -297,6 +296,7 @@ bootstrap snippet.
 - `linters.pylint`
 - `linters.pyrefly`
 - `linters.quick-lint-js`
+- `linters.rattle`
 - `linters.redocly`
 - `linters.regal`
 - `linters.remark-lint`

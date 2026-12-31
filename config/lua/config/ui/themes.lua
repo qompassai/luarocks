@@ -1,12 +1,11 @@
+-- /qompassai/Diver/lua/config/ui/themes.lua
+-- Qompass AI Diver Themes Config
 --- Theme manager — picks and applies your colorscheme.
 ---
 --- Plain-language version: a theme decides all the colors you see -- background, keywords, popups. This module
 --- remembers your chosen theme, applies it at startup, and keeps helper plugins (like the Discord presence plugin)
 --- in matching colors. It runs at startup and when you switch themes.
 ---@module 'config.ui.themes'
--- /qompassai/Diver/lua/config/ui/themes.lua
--- Qompass AI Diver Themes Config
--- Copyright (C) 2025 Qompass AI, All rights reserved
 -----------------------------------------------------
 local M = {} ---@version JIT
 local ERROR = vim.log.levels.ERROR
@@ -16,24 +15,24 @@ local ERROR = vim.log.levels.ERROR
 local function safe_theme_setup(name, setup_fn)
 	local ok, mod = pcall(require, name)
 	if not ok then
-		vim.notify(("theme plugin %q not available, skipping"):format(name), vim.log.levels.WARN)
+		vim.notify(('theme plugin %q not available, skipping'):format(name), vim.log.levels.WARN)
 		return
 	end
 	setup_fn(mod)
 end
 
-M.current_theme = "nightfox" ---@type string
+M.current_theme = 'nightfox' ---@type string
 M.themes = {
 	catppuccin = {
 		apply = function()
-			vim.cmd.colorscheme("catppuccin")
+			vim.cmd.colorscheme('catppuccin')
 		end,
-		discord_icon = "🍧",
-		discord_name = "Catppuccin",
+		discord_icon = '🍧',
+		discord_name = 'Catppuccin',
 		setup = function()
-			safe_theme_setup("catppuccin", function(_m)
-				_m.setup({
-					flavour = "mocha",
+			safe_theme_setup('catppuccin', function(mod)
+				mod.setup({
+					flavour = 'mocha',
 					transparent_background = true,
 					term_colors = true,
 					integrations = {
@@ -47,13 +46,13 @@ M.themes = {
 	},
 	dracula = {
 		apply = function()
-			vim.cmd.colorscheme("dracula")
+			vim.cmd.colorscheme('dracula')
 		end,
-		discord_icon = "🧛",
-		discord_name = "Dracula",
+		discord_icon = '🧛',
+		discord_name = 'Dracula',
 		setup = function()
-			safe_theme_setup("dracula", function(_m)
-				_m.setup({
+			safe_theme_setup('dracula', function(mod)
+				mod.setup({
 					transparent_bg = true,
 				})
 			end)
@@ -61,13 +60,13 @@ M.themes = {
 	},
 	github = {
 		apply = function()
-			vim.cmd.colorscheme("github_dark")
+			vim.cmd.colorscheme('github_dark')
 		end,
-		discord_icon = "🐙",
-		discord_name = "GitHub Dark",
+		discord_icon = '🐙',
+		discord_name = 'GitHub Dark',
 		setup = function()
-			safe_theme_setup("github-theme", function(_m)
-				_m.setup({
+			safe_theme_setup('github-theme', function(mod)
+				mod.setup({
 					transparent = true,
 				})
 			end)
@@ -75,12 +74,12 @@ M.themes = {
 	},
 	gruvbox = {
 		apply = function()
-			vim.cmd.colorscheme("gruvbox-material")
+			vim.cmd.colorscheme('gruvbox-material')
 		end,
-		discord_icon = "🧸",
-		discord_name = "Gruvbox Material",
+		discord_icon = '🧸',
+		discord_name = 'Gruvbox Material',
 		setup = function()
-			vim.g.gruvbox_material_background = "medium"
+			vim.g.gruvbox_material_background = 'medium'
 			vim.g.gruvbox_material_enable_bold = 1
 			vim.g.gruvbox_material_enable_italic = 0
 			vim.g.gruvbox_material_transparent_background = 1
@@ -88,13 +87,13 @@ M.themes = {
 	},
 	material = {
 		apply = function()
-			vim.cmd.colorscheme("material")
+			vim.cmd.colorscheme('material')
 		end,
-		discord_icon = "🎨",
-		discord_name = "Material",
+		discord_icon = '🎨',
+		discord_name = 'Material',
 		setup = function()
-			safe_theme_setup("material", function(_m)
-				_m.setup({
+			safe_theme_setup('material', function(mod)
+				mod.setup({
 					contrast = {
 						sidebars = true,
 						floating_windows = true,
@@ -116,22 +115,22 @@ M.themes = {
 	},
 	nightfox = {
 		apply = function()
-			vim.cmd.colorscheme("nightfox")
+			vim.cmd.colorscheme('nightfox')
 		end,
-		discord_icon = "🦊",
-		discord_name = "Nightfox",
+		discord_icon = '🦊',
+		discord_name = 'Nightfox',
 		setup = function()
-			safe_theme_setup("nightfox", function(_m)
-				_m.setup({
+			safe_theme_setup('nightfox', function(mod)
+				mod.setup({
 					options = {
-						compile_path = vim.fn.stdpath("cache") .. "/nightfox",
-						compile_file_suffix = "_compiled",
+						compile_path = vim.fn.stdpath('cache') .. '/nightfox',
+						compile_file_suffix = '_compiled',
 						terminal_colors = true,
 						transparent = true,
 						dim_inactive = false,
 						styles = {
-							keywords = "bold",
-							types = "bold",
+							keywords = 'bold',
+							types = 'bold',
 						},
 					},
 					integrations = {
@@ -158,25 +157,25 @@ M.themes = {
 	},
 	nord = {
 		apply = function()
-			vim.cmd.colorscheme("nord")
+			vim.cmd.colorscheme('nord')
 		end,
-		discord_icon = "❄️",
-		discord_name = "Nord",
+		discord_icon = '❄️',
+		discord_name = 'Nord',
 		setup = function()
 			vim.g.nord_transparent = true
 		end,
 	},
 	onedark = {
 		apply = function()
-			vim.cmd.colorscheme("onedark")
+			vim.cmd.colorscheme('onedark')
 		end,
-		discord_icon = "🌑",
-		discord_name = "One Dark",
+		discord_icon = '🌑',
+		discord_name = 'One Dark',
 		setup = function()
-			safe_theme_setup("onedark", function(_m)
-				_m.setup({
+			safe_theme_setup('onedark', function(mod)
+				mod.setup({
 					options = {
-						style = "deep",
+						style = 'deep',
 						transparent = true,
 					},
 				})
@@ -185,14 +184,14 @@ M.themes = {
 	},
 	onedarkpro = {
 		apply = function()
-			vim.cmd.colorscheme("onedark_vivid")
+			vim.cmd.colorscheme('onedark_vivid')
 		end,
-		discord_icon = "⚫",
-		discord_name = "OneDark Pro",
+		discord_icon = '⚫',
+		discord_name = 'OneDark Pro',
 		setup = function()
-			safe_theme_setup("onedarkpro", function(_m)
-				_m.setup({
-					dark_theme = "onedark_vivid",
+			safe_theme_setup('onedarkpro', function(mod)
+				mod.setup({
+					dark_theme = 'onedark_vivid',
 					options = {
 						transparency = true,
 					},
@@ -202,17 +201,17 @@ M.themes = {
 	},
 	tokyonight = {
 		apply = function()
-			vim.cmd.colorscheme("tokyonight")
+			vim.cmd.colorscheme('tokyonight')
 		end,
-		discord_icon = "🗼",
-		discord_name = "Tokyo Night",
+		discord_icon = '🗼',
+		discord_name = 'Tokyo Night',
 		setup = function()
-			safe_theme_setup("tokyonight", function(_m)
-				_m.setup({
+			safe_theme_setup('tokyonight', function(mod)
+				mod.setup({
 					options = {
 						sidebars = {
-							"qf",
-							"help",
+							'qf',
+							'help',
 						},
 						lualine_bold = true,
 						nvimtree = true,
@@ -229,7 +228,7 @@ M.themes = {
 						whichkey = true,
 						neotree = true,
 						styles = {
-							keywords = "bold",
+							keywords = 'bold',
 						},
 						transparent = true,
 					},
@@ -250,10 +249,10 @@ end
 ---@return nil
 function M.cord_setup(opts)
 	opts = opts or {}
-	local ok, themes = pcall(require, "config.ui.themes")
+	local ok, themes = pcall(require, 'config.ui.themes')
 	if not ok then
-		vim.notify("Failed to load theme config: " .. tostring(themes), vim.log.levels.ERROR, {
-			title = "Themes",
+		vim.notify('Failed to load theme config: ' .. tostring(themes), vim.log.levels.ERROR, {
+			title = 'Themes',
 		})
 	end
 	if not themes.apply_current_theme() then
@@ -261,8 +260,8 @@ function M.cord_setup(opts)
 	end
 	local setup_ok, cord = pcall(themes.setup_cord)
 	if not setup_ok then
-		vim.notify("Cord setup failed: " .. tostring(cord), vim.log.levels.ERROR, {
-			title = "Cord",
+		vim.notify('Cord setup failed: ' .. tostring(cord), vim.log.levels.ERROR, {
+			title = 'Cord',
 		})
 	end
 	M.apply_current_theme(opts)
@@ -277,17 +276,17 @@ end
 function M.set_theme(theme_name)
 	local theme = M.themes[theme_name]
 	if not theme then
-		vim.echo("Theme not found: " .. theme_name, vim.log.levels.ERROR)
+		vim.echo('Theme not found: ' .. theme_name, vim.log.levels.ERROR)
 		return false
 	end
 	local ok_setup, err_setup = pcall(theme.setup)
 	if not ok_setup then
-		vim.echo("Failed to set up theme " .. theme_name .. ": " .. err_setup, ERROR)
+		vim.echo('Failed to set up theme ' .. theme_name .. ': ' .. err_setup, ERROR)
 		return false
 	end
 	local ok_apply, err_apply = pcall(theme.apply)
 	if not ok_apply then
-		vim.echo("Failed to apply theme: " .. err_apply, vim.log.levels.ERROR)
+		vim.echo('Failed to apply theme: ' .. err_apply, vim.log.levels.ERROR)
 		return false
 	end
 	M.current_theme = theme_name
@@ -303,8 +302,8 @@ end
 function M.setup_appearance(_opts)
 	return {
 		theme = M.current_theme,
-		icon = M.themes[M.current_theme].discord_icon or "🎨",
-		text = "Using " .. M.themes[M.current_theme].discord_name,
+		icon = M.themes[M.current_theme].discord_icon or '🎨',
+		text = 'Using ' .. M.themes[M.current_theme].discord_name,
 	}
 end
 
@@ -312,49 +311,49 @@ end
 ---@param _opts? table unused option overrides
 ---@return table cord the cord plugin instance
 function M.setup_cord(_opts)
-	local cord_mod = require("cord")
+	local cord_mod = require('cord')
 	local instance = cord_mod.setup({
 		assets = {
 			lua = {
-				icon = "lua",
-				tooltip = "Lighting up with Lua",
+				icon = 'lua',
+				tooltip = 'Lighting up with Lua',
 				type = 0,
 			},
 			rust = {
-				icon = "rust",
-				tooltip = "Rocking it in Rust",
+				icon = 'rust',
+				tooltip = 'Rocking it in Rust',
 				type = 0,
 			},
 			markdown = {
-				icon = "markdown",
-				tooltip = "Writing Markdown",
+				icon = 'markdown',
+				tooltip = 'Writing Markdown',
 				type = 0,
 			},
 		},
 		buttons = {
 			{
-				label = "Neovim Website",
-				url = "https://neovim.io",
+				label = 'Neovim Website',
+				url = 'https://neovim.io',
 			},
 		},
 		editor = {
-			client = "neovim",
-			tooltip = "The Superior Text Editor",
+			client = 'neovim',
+			tooltip = 'The Superior Text Editor',
 		},
 		advanced = {
 			plugin = {
-				cursor_update = "on_hold",
+				cursor_update = 'on_hold',
 			},
 		},
 		appearance = M.setup_appearance(),
 		text = {
-			viewing = "Viewing $s",
-			editing = "Editing $s",
-			workspace = "In $s",
+			viewing = 'Viewing $s',
+			editing = 'Editing $s',
+			workspace = 'In $s',
 		},
 		idle = {
 			timeout = 300000,
-			tooltip = "💤",
+			tooltip = '💤',
 		},
 	})
 	return instance
@@ -370,7 +369,7 @@ function M.update_cord_theme(opts)
 		return opts
 	end
 	M.cord:update_presence({
-		custom_details = "Using " .. theme.discord_name .. " theme " .. theme.discord_icon,
+		custom_details = 'Using ' .. theme.discord_name .. ' theme ' .. theme.discord_icon,
 	})
 end
 

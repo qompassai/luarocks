@@ -1,7 +1,6 @@
 -- /qompassai/Diver/lua/ai/builder/init.lua
--- Qompass AI Interactive Application Builder: Entry Point (Tiger Style)
--- Copyright (C) 2025 Qompass AI, All rights reserved
--- ----------------------------------------
+-- Qompass AI Diver Interactive Application Builder: Entry Point (Tiger Style)
+---@module 'ai.builder'
 -- Iterative, interactive full-application builder. The pipeline:
 --
 --   menu.lua      Gathers a BuilderSpec through vim.ui.select menus
@@ -31,11 +30,11 @@ local M = {}
 local configured = false
 
 function M.setup()
-    if configured then
-        return
-    end
-    configured = true
-    require('ai.builder.commands')
+	if configured then
+		return
+	end
+	configured = true
+	require('ai.builder.commands')
 end
 
 return M

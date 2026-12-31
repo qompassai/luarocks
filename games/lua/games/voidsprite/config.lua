@@ -1,20 +1,5 @@
--- #################################################################
 -- /qompassai/Diver/lua/games/voidsprite/config.lua
--- Qompass AI Voidsprite Config
--- SPDX-License-Identifier: Apache-2.0
--- Copyright (c) 2026 Qompass AI
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at:
---   http://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
--- #################################################################
+-- Qompass AI Diver Voidsprite Config
 --- Options for voidsprite, Matt's pixel-art editor (AUR voidsprite-git,
 --- counter185/voidsprite: free C++/SDL3 pixel-art editor).
 ---
@@ -33,13 +18,13 @@ local M = {}
 M.binaries = { 'voidsprite' }
 
 M.env_names = {
-    'NVIM_VOIDSPRITE_BIN',
-    'VOIDSPRITE_BIN',
+	'NVIM_VOIDSPRITE_BIN',
+	'VOIDSPRITE_BIN',
 }
 
 M.group_order = {
-    'Editor',
-    'TIC-80',
+	'Editor',
+	'TIC-80',
 }
 
 M.output_filetype = 'voidsprite-output'
@@ -48,16 +33,16 @@ M.output_filetype = 'voidsprite-output'
 ---interchange format used for the TIC-80 sprite-sheet pipeline.
 ---@type string[]
 M.sprite_extensions = {
-    '.voidsn',
-    '.voidsnv3',
-    '.png',
+	'.voidsn',
+	'.voidsnv3',
+	'.png',
 }
 
 ---@param opts games.voidsprite.Options?
 ---@return string bin Resolved binary name or path (unvalidated).
 function M.resolve(opts)
-    opts = opts or {}
-    return opts.bin or 'voidsprite'
+	opts = opts or {}
+	return opts.bin or 'voidsprite'
 end
 
 return M

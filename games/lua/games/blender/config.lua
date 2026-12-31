@@ -1,20 +1,6 @@
--- #################################################################
 -- /qompassai/Diver/lua/games/blender/config.lua
--- Qompass AI Blender Config
--- SPDX-License-Identifier: Apache-2.0
--- Copyright (c) 2026 Qompass AI
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at:
---   http://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
--- #################################################################
+-- Qompass AI Diver Blender Config
+---@module 'games.blender.config'
 -- Blender engine configuration: binary discovery, the pinned
 -- release this module was validated against, and every bound the
 -- engine enforces (resolution, samples, frames, batch sizes,
@@ -50,49 +36,49 @@
 ---@type BlenderConfig
 local M = {
 
-    batch = {
-        blend_max = 32,
-        timeout_ms_default = 300000,
-        timeout_ms_max = 1800000,
-    },
-    binaries = {
-        'blender',
-    },
+	batch = {
+		blend_max = 32,
+		timeout_ms_default = 300000,
+		timeout_ms_max = 1800000,
+	},
+	binaries = {
+		'blender',
+	},
 
-    env_names = {
-        'BLENDER_BIN',
-        'NVIM_BLENDER_BIN',
-    },
+	env_names = {
+		'BLENDER_BIN',
+		'NVIM_BLENDER_BIN',
+	},
 
-    group_order = {
-        'Render',
-        'Export',
-        'Sprites',
-        'Batch',
-        'Scripting',
-    },
+	group_order = {
+		'Render',
+		'Export',
+		'Sprites',
+		'Batch',
+		'Scripting',
+	},
 
-    manifest_version = 1,
-    min_version = '4.0.0',
+	manifest_version = 1,
+	min_version = '4.0.0',
 
-    output_filetype = 'blender-output',
+	output_filetype = 'blender-output',
 
-    -- Pinned to the release validated by track C (2026-09-27).
-    pinned_version = '5.2.2',
+	-- Pinned to the release validated by track C (2026-09-27).
+	pinned_version = '5.2.2',
 
-    render = {
-        height_max = 4096,
-        samples_default = 32,
-        samples_max = 256,
-        timeout_ms_default = 300000,
-        timeout_ms_max = 1800000,
-        turntable_frames_default = 8,
-        turntable_frames_max = 64,
-        width_max = 4096,
-    },
+	render = {
+		height_max = 4096,
+		samples_default = 32,
+		samples_max = 256,
+		timeout_ms_default = 300000,
+		timeout_ms_max = 1800000,
+		turntable_frames_default = 8,
+		turntable_frames_max = 64,
+		width_max = 4096,
+	},
 
-    -- Managed install root (~/workspace/tools/blender).
-    tools_dir = vim.fn.expand('~/workspace/tools/blender'),
+	-- Managed install root (~/workspace/tools/blender).
+	tools_dir = vim.fn.expand('~/workspace/tools/blender'),
 }
 
 return M

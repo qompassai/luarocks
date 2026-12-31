@@ -1,16 +1,16 @@
 # diver-config
 
-Diver config library modules: config.ui.* (UI library: icons, image rendering, themes, virtual text) and config.data.* (database adapters).
+Diver config libraries: config.data.* (database adapters) and config.ui.* (UI facade, float, render, themes).
 
 Part of [qompassai/luarocks](https://github.com/qompassai/luarocks) — the
 standalone LuaRocks distribution of the [diver](https://github.com/qompassai/diver)
-Neovim config's library modules. Module names are identical to the config's
-(`config.*` etc.), and the files are byte-identical to
-the config sources except where the repo README's deviation list says otherwise.
+Neovim config's library modules. Module names are identical to the config's,
+and the files are byte-identical to the config sources (live config at the
+Diver consolidation landing, 2026-12-31).
 
-- Modules: 31
-- Lines: 30845
-- Depends on: (none)
+- Modules: 34
+- Lines: 32952
+- Depends on: diver-utils
 
 ## Install
 
@@ -19,7 +19,7 @@ From a clone of the repo (native LuaRocks, no plugin manager):
 ```sh
 cd config
 luarocks --lua-version=5.1 --tree ~/.local/share/diver/luarocks \
-    make diver-config-0.1.0-1.rockspec
+    make diver-config-0.2.0-1.rockspec
 ```
 
 Install dependency rocks first (see the repo README for the full order).
@@ -40,6 +40,7 @@ bootstrap snippet.
 - `config.data.sql`
 - `config.data.sqlite`
 - `config.ui`
+- `config.ui.chawan`
 - `config.ui.cmdline`
 - `config.ui.colors`
 - `config.ui.decor`
@@ -53,10 +54,12 @@ bootstrap snippet.
 - `config.ui.nerd`
 - `config.ui.padding`
 - `config.ui.render`
+- `config.ui.site`
 - `config.ui.startup_profile`
 - `config.ui.themes`
 - `config.ui.transparency`
 - `config.ui.ui`
+- `config.ui.visuals`
 - `config.ui.vt`
 - `config.ui.w3m`
 

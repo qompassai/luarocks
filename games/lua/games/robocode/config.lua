@@ -1,20 +1,6 @@
--- #################################################################
 -- /qompassai/Diver/lua/games/robocode/config.lua
--- Qompass AI Robocode Platform Config
--- SPDX-License-Identifier: Apache-2.0
--- Copyright (c) 2026 Qompass AI
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at:
---   http://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
--- #################################################################
+-- Qompass AI Diver Robocode Platform Config
+---@module 'games.robocode.config'
 -- Central knobs for the Robocode engine module: install-root discovery,
 -- the user-owned robot development tree, headless battle defaults, and
 -- safety caps. No credentials live here; battles run locally.
@@ -43,7 +29,6 @@
 ---@field output_lines_max integer max result-file lines shown after a battle
 ---@field jvm_heap string -Xmx value for the Robocode JVM
 
----@type RobocodeConfig
 local M = {}
 M.battle_dir = '~/robocode/battles'
 
@@ -52,23 +37,26 @@ M.battle_timeout_ms = 300000
 M.battle_tps = 30
 
 M.binaries = {
-    'robocode',
+	'robocode',
 }
 M.compile_timeout_ms = 60000
 
 M.dev_robots_dir = '~/robocode/robots'
 
 M.env_names = {
-    'ROBOCODE_HOME',
-    'NVIM_ROBOCODE_HOME',
+	'ROBOCODE_HOME',
+	'NVIM_ROBOCODE_HOME',
 }
 
 M.install_roots = {
-    '/opt/robocode',
+	'/opt/robocode',
 }
 M.jvm_heap = '512m'
 M.output_lines_max = 40
 M.robots_max = 16
 M.scan_entries_max = 500
 
-return M
+---@type RobocodeConfig
+local config = M
+
+return config
