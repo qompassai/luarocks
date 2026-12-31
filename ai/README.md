@@ -207,3 +207,5 @@ Gate results: unit 248 pass / 2 fail — byte-for-byte the config's own
 baseline (the 2 failures are the known order-dependent specs,
 mcp_declared_spec and verdict_spec, which pass in isolation);
 integration 28/28.
+
+Refreshed at 0.2.0-1 from the live config's spec suite (30 unit + 2 integration specs + helpers). Known config-baseline failures ship as-is and are reported against the baseline, not hidden: `a2a_agent_card` (3 failures) and `mcp_declared` (1 failure) fail identically in the config's own suite.

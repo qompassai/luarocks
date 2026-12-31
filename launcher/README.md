@@ -34,4 +34,4 @@ bootstrap snippet.
 
 ## Tests
 
-All five dedicated specs ship: `tests/busted/unit/launcher_*_spec.lua` (registry, registry reload, fuzzy ranking, launch resolution, float lifecycle), with `tests/busted/helpers/` and the group's `.busted`.
+All five dedicated specs ship: `tests/busted/unit/launcher_*_spec.lua` (registry, registry reload, fuzzy ranking, launch resolution, float lifecycle), with `tests/busted/helpers/` and the group's `.busted`. The shipped `launcher_lifecycle_spec.lua` omits the live spec's trailing genmap re-home block: it reads config sources (`lua/config/mappings/genmap.lua`, `lua/config/ui/render.lua`) that are never rocked — a full-config test by construction. The live spec is untouched in the config.

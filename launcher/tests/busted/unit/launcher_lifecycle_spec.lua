@@ -286,33 +286,3 @@ describe('launcher lifecycle (adversarial)', function()
 	end)
 end)
 
-describe('genmap re-home (F-2 ruling)', function()
-	local function read_file(path)
-		local file = assert(io.open(path, 'r'))
-		local text = file:read('*a')
-		file:close()
-		return text
-	end
-
-	it('genmap installs zt/zT/zn and none of tt/tT/tn', function()
-		local text = read_file('lua/config/mappings/genmap.lua')
-		assert.is_true(text:find("lhs = '<Leader>zt'", 1, true) ~= nil)
-		assert.is_true(text:find("lhs = '<Leader>zT'", 1, true) ~= nil)
-		assert.is_true(text:find("lhs = '<Leader>zn'", 1, true) ~= nil)
-		assert.is_nil(text:find("lhs = '<Leader>tt'", 1, true))
-		assert.is_nil(text:find("lhs = '<Leader>tT'", 1, true))
-		assert.is_nil(text:find("lhs = '<Leader>tn'", 1, true))
-	end)
-
-	it('the re-homed keys keep their commands', function()
-		local text = read_file('lua/config/mappings/genmap.lua')
-		assert.is_true(text:find('DiverTest', 1, true) ~= nil)
-		assert.is_true(text:find('DiverTestAll', 1, true) ~= nil)
-		assert.is_true(text:find('Neotest', 1, true) ~= nil)
-	end)
-
-	it('render <leader>tm is not displaced', function()
-		local text = read_file('lua/config/ui/render.lua')
-		assert.is_true(text:find("'<leader>tm'", 1, true) ~= nil)
-	end)
-end)

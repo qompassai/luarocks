@@ -47,3 +47,7 @@ bootstrap snippet.
 ## Tests
 
 All ten dedicated specs ship: `tests/busted/unit/project_phorge_*_spec.lua` (catalogue, favorites, handoff, manifest, official, panel, phlow, render, wizard, writing), with `tests/busted/helpers/` and the group's `.busted`.
+
+## Bundled assets
+
+`lua/project/phorge/assets/*.png` (47 files) ship in the source tree: the wizard resolves representational art relative to the module at runtime (same bundled-asset precedent as diver-security's Ghidra export script). The specs' fixture `tests/fixtures/phorge/official_registry_search.json` ships too.
